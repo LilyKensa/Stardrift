@@ -1,0 +1,138 @@
+# Waystone themes. Ids are saved in items and placed waystones, so don't rename them.
+# A new theme also needs its item name under waystone.name.<id> in the lang file.
+#   ingredient: the bottom row of the crafting recipe
+#   block: the block placed on top of the base
+#   skin: texture value of the item head
+#   display: what each part of waystone-display.yml shows, either an item id or
+#            the texture value of a head. Empty parts are left out.
+themes:
+  andesite:
+    ingredient: andesite
+    block: chiseled_stone_bricks
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjg3N2M5NTA5NTg3YjNiODhjOTI3Zjc0YWE2NjlhZTg3MjVhMTRmZjU1ZGY2ZGUwMDRjNDFlMjYxNzg1YTJmOCJ9fX0="
+    display:
+      base1: andesite
+      base2: polished_andesite_slab
+      base3: polished_andesite_slab
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTg2YTgyN2U5Yjg0YWVkNDllY2UyY2NkN2I0NjE1ZTFlNGMwNDNlYTg0MTkwZDhhYmY0NjUyMmM0NzNlMWY0ZSJ9fX0="
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzM2ZTNiNDY5M2M5ODIwMTA3YjcwNTc0ZjJlNzEzMzAyYmVhNWY5NTBjNDgxOGQ4MWRjY2U1N2RlM2I0N2Y3MyJ9fX0="
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGEwZmViZGY1YjZmNDU1MGFlMmFhNTdlZjFiMWM1NzlkYzlhMWI1MTk0YTZkMzk5ZDhiMDU3OTU0OWFlNDE1In19fQ=="
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmEzMzYxNTM1YWM5ZTlkMDhjZGEzYjZmNDk5ZmM0YjU4N2ZlMzViNmNiODE4Njc2ODc0ZGU1ODk3YmU5MzU5OCJ9fX0="
+      top: polished_andesite_slab
+  sand:
+    ingredient: sandstone
+    block: sandstone
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjg3Yjc5N2RlMzEyMjkxM2ZhMDYzOGNlY2Q1NmVlYmVlYzY5NDkzMjkwYWMyNjcyNWY5OGI1ZjJhNjY2NmJmMyJ9fX0="
+    display:
+      base1: "sandstone"
+      base2: "cut_sandstone_slab"
+      base3: "cut_sandstone_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTAwM2E1NGQyNTUyN2ZkYmI0Y2M3MTExZmJiNjhiZDZkOWIxNTVhY2QyMmIyYTY3NzE0NmEzZjhlMGUyM2IzMyJ9fX0="
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDhmOGYzZGZjZjY5Yjk5Y2Q4MDcxMjMyYTU3YzBkYzNlYmZmYzY1NWMxZTJiNGY0NDA2OWQ0M2Y3Nzc4YjE0NiJ9fX0="
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjI2YzZjZmVhZTBlYzAzMzlmNjA4ZTA3NWYyNTc3ZDJiY2NlYjM4ZTYzZTRiNDg1N2MwYzg4Nzg2Nzg1YTkwMCJ9fX0="
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmI0ZWFiNmVlMzJiOTAwYzliMmUxMDVjNTYwZThmYTE5NmU5NDgyOTE4MDIzZWQwOTZjMjEwZmE4NjY1Yzg1ZiJ9fX0="
+      top: "cut_sandstone_slab"
+  nether:
+    ingredient: nether_bricks
+    block: nether_bricks
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjYzNDdmNmUxNTdmMDMxNjdiNDhiZjc5YzVmMDIwMDRlMTNlODkwNGE2OWFkNjgwZTJkN2ZlOTI3Mjg4ZDg5ZiJ9fX0="
+    display:
+      base1: "nether_bricks"
+      base2: "nether_brick_slab"
+      base3: "nether_brick_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWQ0MmM5ODc1NDZmOWY5YWQ1MDlkM2Q3ODFiOGE4YjI2ZjQ0OGYxN2UzOTY3ZGE0YWM0YzE3NjllMTliMjE3NiJ9fX0="
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzA5ZmJjOWFkYzg0ZDczZTg0MDQzNWUwZjUxMTJlZDVmZjA0ZmFlMmY4ZjI4M2RmMjM2MWU4ZjY0YjllMTZkMyJ9fX0="
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzEzM2JiYjVhZmQ0M2IwYjk1M2IzNzJlZDE3ZDc4ODU3ZTFmMTg5OTM0ZmRhNWMzNDhhN2EzZmVlNDdkOTI5YSJ9fX0="
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWNhNzBiNzViMzIyYTE4OGUxYWMzNjJlMzMzMDEwODZkNzIyYzkwODBjY2FiM2NhODEyMmZjMmYxYmMxYjM0NSJ9fX0="
+      top: "nether_brick_slab"
+  mossy:
+    ingredient: mossy_stone_bricks
+    block: mossy_stone_bricks
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2IxNDRlMjQwMjA3MDE5MDljNGM1N2FjMmJmMjIxZDk4NGM3OWMyZDFiMmE3YWQxZGYzYWNkZDIxN2U3YmQ0NGEifX19"
+    display:
+      base1: "mossy_cobblestone"
+      base2: "mossy_stone_brick_slab"
+      base3: "mossy_stone_brick_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhkNTYyOTAyNzUxMzM5Y2ZiOTIwYWIwMDk0NmViODFjYTllZWFhODQzYzA1ZjQ2OWY5M2Y5MmYyOTk5YjUxYzYifX19"
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2VmMDNjN2I3Yzg2ZjkwYzZiOWEwYjY2MzdmOTEwMDQ4NGU2N2M5Y2ZhZjViYTEwYjNlY2U2N2FlOTU1OTI5YzkifX19"
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Q0NzE3YjkxNWZkYjk4MmMwOTljYjA5M2UzZWE4MTU5YjM5ZGJhMmNjNGQ5YjFjZTU5MGVkNzg2NmVhNzhlMjMifX19"
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQ5NWE4ZDQ3ZDA3MmJhZDBlYWU3YWEwOTI1MGNmZDc4NjYwOTA4NzhmZWU3NjY2OGQyZmIxNzJmYzUzNTc4ZTgifX19"
+      top: "mossy_stone_brick_slab"
+  deepslate:
+    ingredient: cobbled_deepslate
+    block: chiseled_deepslate
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2NkODQwMGVjMDNkYTJjYTViMGIyNGUwMzg5MjExNDg3YzM3ZjFhZGYwMzY5ZDk2ZmYyODY4ZTk0NGMwYTIifX19"
+    display:
+      base1: "deepslate"
+      base2: "deepslate_brick_slab"
+      base3: "deepslate_brick_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGJlZThlYjNjNWM4NTYwYzg0YzcwYzA1OWE1MWM2ZWU4YjdiODkwYzNjMjk3ZWYwNzBmZjU1ZTM1M2JhYTliMiJ9fX0="
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTJkM2UzYWRjNWY4MWM4ZTA1MzM1NTZiYzhiYTMwN2U2ZGU0ZDRmZmNkZjdiY2M3NzEzMDIxMDUzYWQxZGZjIn19fQ=="
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDViNDVkYjM3MzczZGIwOTU0YWU1ZDAwOTgxMzgyZTM5MmJjYmUzMjVhYWFiMGYwMzgyMTU4YzFiZWM5ZTcwMCJ9fX0="
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGMxZGVmMzVhMDVmOGU4NWFkNDc4YTkzN2NhMjY2YjRiOTRhYTViOWU2YTNjZTljMjIwMWIyNGY2MTQ0MjZmMiJ9fX0="
+      top: "deepslate_brick_slab"
+  copper:
+    ingredient: copper_block
+    block: waxed_chiseled_copper
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Q0MGM2NzdmNzg3OGUwOTE0MTMyYmM1NDQ4Mzc2ZTdlZWRjOGQ3NGU5YWQzZTY3MmMzMjg1NTNkY2Q3NDQ3ZmQifX19"
+    display:
+      base1: "copper_block"
+      base2: "cut_copper_slab"
+      base3: "cut_copper_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2ZhOTJjMzI5YTA0NDEzZjk2MDk2MTBlZGFlNGZiZDlmNzhjZjAzNDBhMjAzNDIyMmM2NTNiMWZkZGMzZjg0MCJ9fX0="
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2JmNDI3Mzc3MTQ3OWEyMDAzOWRjNmUzYWNhOWU1ZTkxOGRkNzRjYzVmMzAyMWY3MjJhMjQ3NzU0ZWU1YjRiMjUifX19"
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzhiZDYxZTdmNTkwODU0Yzk4OWE0YWEyNzEwM2EwNWUzYjExZDEzMGIwZDNlZGE3NzFhMmMwMmI4MjhlNjU3YWIifX19"
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzY2MmE4M2M4NjI0OGY0N2M4MWQ3ZDY1ZDAxYzFiMGYxYTVkYTVmOTBhZGE4MmNhYmY4MWY2ZTc5ZmU5NmM1NGMifX19"
+      top: "cut_copper_slab"
+  prismarine:
+    ingredient: prismarine_bricks
+    block: prismarine_bricks
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzcxOThiMWEwODRhYjMwNGNmMDczMTQwNTBlZTIyZjFkMmJiMzMzZjBkODMwZjk0MzRlZDUzNjUwNjM2NDIwYSJ9fX0="
+    display:
+      base1: "prismarine_bricks"
+      base2: "prismarine_brick_slab"
+      base3: "prismarine_brick_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2IzMGRhYjc2NGRlOGRhOTI1NGQxOWJkNjEyZmY1NjVkZmE2NTFjNTFhNjFmOGIxNmJmNGI5YzEzNmRiODhiZTkifX19"
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzEzNjJiZmRhMzQyMjA4OWEzZjg1Y2E2NDZjODViYzYwYWI4YzMwNWE2ZmUxZjI2NWU2OTYxOWM4MTEzMGM4NTQifX19"
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzNjMjZjYmMxZDMxOWRiNzllYjJhNmRlYTBmOTk1YmNjMDdkZDk1OGQ4YmQ3NmZlNzA4NGQxNjE4MjY4OWYyMjMifX19"
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NmYWJkM2M0OWIyYjdmM2U0ZWRjYTI4MzQyNmQ2NTAzMGEzYzVjMmUzOTY2M2EwNmEyM2M1OTgzOTgwOWNiZTEifX19"
+      top: "prismarine_brick_slab"
+  tuff:
+    ingredient: tuff
+    block: chiseled_tuff_bricks
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2QzNzkzYzg4Y2M2NTg1M2RiN2U2NmM2YjUxZjQ1MjZiYjQ2YzBkMWFlNjU4ODE0MDk0ODk3ODg4OGY1MGIxYWIifX19"
+    display:
+      base1: "tuff"
+      base2: "polished_tuff_slab"
+      base3: "polished_tuff_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzUyN2JlMTE2YTc5ZjIzMmRmYmNhMjFkMGVhZDI0Nzk3ZmMzNmM4MjBkYmRmY2E1ZGM2YWUxMjExZjc4NGJlZTUifX19"
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzIwNTNmNWEwMmEzNjRhYTgwYTI3ZmYzN2ViOWE4N2Q1NmM2MTk2MWFiMzJlOWFjZTA2MGFmZmZiOTYwYWY2OWEifX19"
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzYzMDJkZjM1ZTRlNGJiYTA2YzhjODc4NmQ4MjgwOTk2ZDFhYjFmN2MyNzlmYjgyMDJhZjI2ZDI3NjE5ZWY5M2IifX19"
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzZmYmVjYzhmM2M3MDliM2MxMjBhZmQ0MzBiNDNjYjc4ODBhMzAyZjk0Y2I2OGYzMDczZTMyYzZjOGRiZGZmOTgifX19"
+      top: "polished_tuff_slab"
+  red-sand:
+    ingredient: red_sandstone
+    block: red_sandstone
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2JmZTAwZjI1NDBhYjQyZmE1YTM4ZTE5ZDQ1ZDllM2NlZDQxNzQ2MmQyY2Q1NjFiMWU4NGYwYzVkN2NkOGUxODEifX19"
+    display:
+      base1: "cut_red_sandstone"
+      base2: "cut_red_sandstone_slab"
+      base3: "cut_red_sandstone_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgwZTE4MTdjN2I2ZTgyMTQ0NDJlZjI1MGIwYWM5ZDQ1ZGI2YTM0ZmU4OTA2MWVmZmUzODI2MmY0ZTA0MmQyYzkifX19"
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2IxZWVlYTA1OTdiMmMzNjFjZWJhMjNiZDIyNGU0YmFhYjYzNzIzYmMxMmQ0YjI4OGNiMGI2Yjc5ZmJiZjI3ZjYifX19"
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2M2N2FiNTZmZTQ0MjQ5NWVmOTEyYjIxOGMwNzgyMjI5NzgyZjhmMDA0OTQ5ZjdlMWNkMWU5OWQ3OWZjZTFlYjQifX19"
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk5ZDEwNWJkYTNkODU0ZjE0MzgxNzE0ZTIzZjEzYTA2MGYwZjAyYTJiN2ZiZTRjNGY0MmYxOWJlZTJjZjVlYTMifX19"
+      top: "cut_red_sandstone_slab"
+  quartz:
+    ingredient: quartz_block
+    block: quartz_block
+    skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzY1ZDU3OGIwMjkxZGEyOTY2ZDg4MTFhODViMzQ0NTBkZjcwMGUxNDEwOTUwMDAxNWYyYzc3ZDdiODU4YTMwOGEifX19"
+    display:
+      base1: "quartz_block"
+      base2: "quartz_slab"
+      base3: "quartz_slab"
+      middle1: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc1MmIwMjhjMTA1MmM0NDFkZTMzOTYyMTBkNGYwY2E3NGQyODZlZDg0OGJjYjY5ZjVjMTk1NDcyNDZkN2UxNTkifX19"
+      middle2: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMwZTg1Y2Q5Zjk1YzdiMWNmMTcxZjBmNTg5ZmIzMDE3YTE1NGQ4M2RkYTkxYmRjNjY2YjI4ZTdkNDA1NzFiNTkifX19"
+      middle3: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2RhYTA0YzMxZmYwYTU1ZWFkMWFjYTA2MzA3YzVkMGExYzNjOTBlYjE3NmIzYjc3NDMyZjQ4NGMxZDM5NDcyZGIifX19"
+      middle4: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHBzOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzU0ZTAxNTVjM2E4NWQ1YTFhODlmZTVhOWE4ZGIxMzQ2YjM3ZTNkY2UzY2JmZGFhNTJhZjI4ZDI0YzEyM2FmZDcifX19"
+      top: "quartz_slab"

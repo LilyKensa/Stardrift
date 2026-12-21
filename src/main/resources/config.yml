@@ -23,3 +23,12 @@ tpa:
   tpahere:
     cooldown: 10
     warmup: 3
+
+waystone:
+  # Seconds after a waystone teleport before the next one
+  cooldown: 10
+  # Seconds the player must stand still
+  warmup: 3
+  movement:
+    restart-distance: 0.2
+    cancel-distance: 4.0

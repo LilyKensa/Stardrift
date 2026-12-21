@@ -4,6 +4,7 @@ version: '${version}'
 authors: [ zHueyz ]
 
 main: dev.huey.stardrift.Stardrift
+loader: dev.huey.stardrift.StardriftLoader
 api-version: '26.2'
 load: POSTWORLD
 

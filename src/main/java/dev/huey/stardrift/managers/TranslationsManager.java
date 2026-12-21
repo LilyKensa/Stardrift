@@ -6,6 +6,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -14,7 +15,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 public class TranslationsManager {
 
   /** The names double as keys under {@code prefix:}. */
-  public enum Prefix { system, tpa }
+  public enum Prefix { system, tpa, waystone }
 
   public static final String langDir = "lang";
 
@@ -55,7 +56,9 @@ public class TranslationsManager {
 
   public Component get(String key, TagResolver... resolvers) {
     Component message = has(key) ? miniMessage.deserialize(raw(key), resolvers) : Component.text(key);
-    return message.colorIfAbsent(NamedTextColor.GRAY);
+    return message
+      .colorIfAbsent(NamedTextColor.GRAY)
+      .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
   }
 
   /** A whole chat message, labelled with the feature it comes from. */

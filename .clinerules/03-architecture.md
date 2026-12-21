@@ -37,7 +37,7 @@ Holds `public static Stardrift inst` and the static manager instances. `onEnable
 - `Stardrift.cooldownManager` handles cooldowns for any `(uuid, key)`.
 - Subcommands that take one player extend `TargetSubcommand`.
 - Show the full warmup number as soon as a countdown starts or restarts.
-- Sounds and particles live in `utils/Effects` (`ding(pl)`, `teleport(location)`). `TeleportManager` already plays the teleport effect at both ends.
+- Sounds and particles live in `utils/Effects` (`ding`, `teleport`, `click`, `success`, `deny`, ...). `MenuManager.button` already clicks, so add `success`/`deny` only for an outcome. `TeleportManager` already plays the teleport effect at both ends.
 - Spawn particles with Paper's `ParticleBuilder` (`particle.builder()`), not `World.spawnParticle`.
 
 ## TPA (`TpaManager`)
@@ -47,6 +47,34 @@ Holds `public static Stardrift inst` and the static manager instances. `onEnable
 - Expired, cancelled and similar notices have `.sent` / `.incoming` variants (use `tell(request, viewer, key)`).
 - `/tpahere *` sends to every visible player on one cooldown. The sender gets one summary and no expiry notices for those requests.
 - The cooldown starts when a request is sent. Settings are under `tpa:` in `config.yml`.
+
+## Waystones (`WaystoneManager` + `listeners/WaystoneListener`)
+- A waystone is a `BARRIER` base with the theme's block above it.
+- Themes are data, not code: `waystone-themes.yml` holds each id, recipe ingredient, block, head skin and what each display part shows. `WaystoneThemeManager` reads it. Ids are saved in items and data, so don't rename them.
+- Decorations are item displays laid out by `waystone-display.yml` (offsets from the base block's lower corner). `WaystoneDisplayManager` spawns them non-persistent, on chunk entity load, placement and reload.
+- The theme and display files are internal: `ConfigManager.loadBundled(path)` reads them from the jar, and they are never saved to the data folder.
+- Menu titles must be short; put longer explanations in the button's lore.
+- Items are player heads with the theme id in the PDC. Create them with `createItem(theme)`.
+- Heads ignore the item name, so name them with a custom name. Waystone items set both; a custom name that differs from the item name means the player renamed it.
+- Placed waystones and groups are recorded in `waystones.yml`. Use `findBase(block)` / `isPart(block)` / `at(base)`, and call `store(waystone)` after changing one. Older entries that hold only a theme id still load (no owner).
+- Any new way of changing blocks must be blocked in `WaystoneListener`.
+- The owner is whoever placed it. Editing needs `canEdit(pl, waystone)` (owner or admin).
+- Anyone can break a waystone unless `protect` is on (default off), which limits it to those who can edit it.
+- Visibility is public (default), discoverable (listed after a click on it) or private. Name, visibility, group and protection travel with the dropped item.
+- Groups are server-wide. Anyone can create one; its creator or an admin can rename it, change its icon or delete it (`canEdit(pl, group)`). Call `storeGroup(group)` after changing one. Ungrouped (`group == null`) has none of these, is listed last, and is hidden when empty and other groups exist.
+- Groups and waystones are listed by their saved `order`, never by name. New and moved entries go to the back. Only admins reorder (`reorder(moved, target)`); move between groups with `moveToGroup`.
+- The list icon is the block under the waystone at placement time.
+- Teleports go through `teleport(pl, waystone)`; settings are under `waystone:` in `config.yml`.
+
+## Menus (`MenuManager`, `WaystoneMenuManager`)
+- InvUI 2.3.2 (the line for Paper 26.2), downloaded at runtime by `StardriftLoader`. Keep its version in step with `build.gradle.kts`.
+- Build menus from `MenuManager` (`icon`, `button`, `backButton`, `openList`, `openReorder`, `prompt`, `confirm`, `pickItem`, `close`). It opens windows a tick later.
+- Every menu takes an `onBack` task for when the player presses Esc (`Reason.PLAYER` only). Pass the previous menu; null only for a root menu.
+- Reordering is click to pick up, then click the entry to insert before, because Minecraft reports no drag with an empty cursor.
+- A menu can be stale when clicked, so re-check existence and permission inside each action.
+- `pickItem` shows `Back | slot | Confirm`. The slot only previews; nothing is saved before Confirm.
+- Page and scroll buttons are arrow heads (`MenuManager.upArrow` etc.). Make custom-skin heads with `utils/Heads`.
+- Buttons that toggle a state use a different icon per state.
 
 ## Permissions
 - Only one permission: `stardrift.admin`, default `op` (declared in `paper-plugin.yml`).

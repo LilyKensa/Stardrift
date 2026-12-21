@@ -3,6 +3,7 @@ package dev.huey.stardrift.utils;
 import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import org.bukkit.Bukkit;
@@ -22,6 +23,11 @@ public final class Players {
   /** Also covers the console, which is not a {@link Player}. */
   public static boolean isAdmin(CommandSender sender) {
     return sender.hasPermission(adminPermission);
+  }
+
+  /** Works for offline players too. Returns null when the server does not know the name. */
+  public static String nameOf(UUID id) {
+    return Bukkit.getOfflinePlayer(id).getName();
   }
 
   /** Returns null when offline or hidden from the viewer. */

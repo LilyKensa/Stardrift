@@ -11,7 +11,8 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.121-stable")
-    implementation("xyz.xenondevs.invui:invui:2.5.1")
+    // Downloaded at runtime by StardriftLoader. 2.3.x is the line built for Paper 26.2.
+    compileOnly("xyz.xenondevs.invui:invui:2.3.2")
 }
 
 java {

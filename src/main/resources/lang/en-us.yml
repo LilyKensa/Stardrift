@@ -4,10 +4,106 @@
 prefix:
   system: "[<gold>Star</gold><yellow>drift</yellow>] "
   tpa: "[<yellow>TPA</yellow>] "
+  waystone: "[<light_purple>Waystone</light_purple>] "
+
+waystone:
+  # Item names. The keys match the theme ids
+  item-name:
+    andesite: "<yellow>Andesite Waystone"
+    sand: "<yellow>Sand Waystone"
+    nether: "<yellow>Nether Waystone"
+    mossy: "<yellow>Mossy Waystone"
+    deepslate: "<yellow>Deepslate Waystone"
+    copper: "<yellow>Copper Waystone"
+    prismarine: "<yellow>Prismarine Waystone"
+    tuff: "<yellow>Tuff Waystone"
+    red-sand: "<yellow>Red Sand Waystone"
+    quartz: "<yellow>Quartz Waystone"
+  no-room: "<red>There is not enough room for a waystone here."
+  protected: "<red>This waystone is protected. Only its owner can break it."
+  discovered: "Discovered <yellow><name></yellow>."
+  gone: "<red>That waystone no longer exists."
+  obstructed: "<red>There is no safe place to arrive at that waystone."
+  cooldown: "<red>Wait <white><seconds>s</white> before using a waystone again."
+  name: "<yellow><name>"
+  default-name: "<yellow>(<x>, <y>, <z>) / <dimension>"
+  dimension:
+    overworld: "Overworld"
+    nether: "Nether"
+    end: "The End"
+    unknown: "Unknown world"
+  visibility:
+    public:
+      name: "<green>Public"
+      description: "Listed for everyone"
+    discoverable:
+      name: "<yellow>Discoverable"
+      description: "Listed for players who have touched it"
+    private:
+      name: "<red>Private"
+      description: "Listed for the owner and admins only"
+  # Whether others can break a waystone
+  protection:
+    protected:
+      name: "<green>On"
+      description: "Only the owner and admins can break it"
+    unprotected:
+      name: "<red>Off"
+      description: "Anyone can break it"
+  group:
+    name: "<gold><group>"
+    ungrouped: "<white>Ungrouped"
+    invalid: "<red>Type a group name of up to <max> characters."
+    exists: "<red>There is already a group called <group>."
+  menu:
+    entry: "<yellow><name>"
+    dimension: "Dimension: <white><dimension>"
+    position: "Position: <white><x>, <y>, <z>"
+    owner: "Owner: <white><owner>"
+    no-owner: "Nobody"
+    visibility: "Visibility: <visibility>"
+    visibility-change: "<aqua>Click to change"
+    teleport: "<aqua>Click to teleport"
+    here: "<gold>You are here"
+    create: "<green>Create group"
+    group-name: "Enter group name..."
+    rename-title: "<dark_aqua>Rename waystone"
+    rename: "Change the name of this waystone"
+    move-title: "<dark_aqua>Move to group"
+    move: "Move this waystone to another group"
+    protection: "Protection: <state>"
+    protection-change: "<aqua>Click to change"
+    delete-title: "<dark_red>Delete <group>?"
+    reorder-groups: "<aqua>Reorder groups"
+    reorder-waystones: "<aqua>Reorder waystones"
+    icon-title: "Group icon"
+    icon-slot: "<aqua>Click here while holding an item"
+    icon-hint: "Pick up an item from your inventory first. You keep it."
+    icon-reset: "Click with an empty cursor for the default."
+    group:
+      count: "Waystones: <white><count>"
+      open: "<aqua>Click to open"
+      rename: "<aqua>Rename this group"
+      icon: "<aqua>Change the group icon"
+      remove: "<red>Delete this group"
+
+menu:
+  previous: "<white>Previous page"
+  next: "<white>Next page"
+  back: "<white>Back"
+  confirm: "<green>Confirm"
+  up: "<white>Scroll up"
+  down: "<white>Scroll down"
+  reorder:
+    pick: "<aqua>Click to pick up"
+    selected: "<gold>Picked up. Click again to put it back"
+    insert: "<aqua>Click to move the picked entry before this"
+    end: "<aqua>Move the picked entry to the end"
 
 player:
   self: "<aqua><player>"
   other: "<gold><player>"
+
 
 help:
   header: "<bold><gold>Star</gold><yellow>drift</yellow></bold> <white>v<version></white> by <white><authors>"
