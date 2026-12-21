@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "C:\\Users\\huber\\.gradle"
+    ],
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(./gradlew:*)",
+      "Bash(.\\gradlew.bat:*)",
+      "Bash(gradle:*)"
+    ]
+  }
+}

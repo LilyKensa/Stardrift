@@ -1,0 +1,13 @@
+name: Stardrift
+description: Ultimate teleportation companion for PaperMC
+version: '${version}'
+authors: [ zHueyz ]
+
+main: dev.huey.stardrift.Stardrift
+api-version: '26.2'
+load: POSTWORLD
+
+permissions:
+  stardrift.admin:
+    description: Administrative access to all Stardrift features
+    default: op

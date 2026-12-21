@@ -1,0 +1,25 @@
+# Language file to load from plugins/Stardrift/lang/<language>.yml
+language: en-us
+
+tpa:
+  # Seconds before an unanswered request expires
+  timeout: 60
+
+  # Movement allowed during the warmup, in blocks
+  movement:
+    # Moving further than this restarts the warmup
+    restart-distance: 0.2
+    # Ending up further than this from where the warmup began cancels the teleport
+    cancel-distance: 4.0
+
+  # /tpa: you teleport to the other player
+  tpa:
+    # Seconds before the same player can send another /tpa
+    cooldown: 10
+    # Seconds the teleporting player must stand still
+    warmup: 3
+
+  # /tpahere: the other player teleports to you
+  tpahere:
+    cooldown: 10
+    warmup: 3

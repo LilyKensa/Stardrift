@@ -1,0 +1,75 @@
+# Messages use MiniMessage formatting: https://docs.advntr.dev/minimessage/format.html
+# Text without a color is gray.
+# Put before chat messages to show which feature they come from
+prefix:
+  system: "[<gold>Star</gold><yellow>drift</yellow>] "
+  tpa: "[<yellow>TPA</yellow>] "
+
+player:
+  self: "<aqua><player>"
+  other: "<gold><player>"
+
+help:
+  header: "<bold><gold>Star</gold><yellow>drift</yellow></bold> <white>v<version></white> by <white><authors>"
+  entry: "| <aqua><syntax></aqua> - <description>"
+  # Keys match the subcommand names
+  commands:
+    reload: "Reload the config and language files"
+    tpa: "Request to teleport to a player"
+    tpahere: "Request a player, or everyone with *, to teleport to you"
+    tpaaccept: "Accept a teleport request"
+    tpadeny: "Deny a teleport request"
+    tpacancel: "Cancel a request you sent"
+
+command:
+  syntax: "<red>Incorrect</red> syntax, try: <green><syntax>"
+  unknown: "<red>Unknown</red> action: <white><action></white>. Type <green>/<label></green> for help."
+  error: "<red>Something went wrong while running that command."
+  no-permission: "<red>You do not have permission to do that."
+  players-only: "<red>Only players can use this command."
+  player-not-found: "<red>Player not found: <white><player>"
+  reload:
+    success: "<green>Reloaded</green> (language: <locale>)"
+
+teleport:
+  warmup: "Stand still for <white><seconds>s</white> to teleport."
+  countdown: "Teleporting in <white><seconds>s"
+  restarted: "<yellow>You moved, restarting: <white><seconds>s"
+  success: "<green>Teleported."
+  moved: "<red>Teleport cancelled, you moved too far."
+  unavailable: "<red>Teleport cancelled."
+  replaced: "<yellow>Your previous teleport was cancelled."
+
+tpa:
+  # <from> is the player who gets teleported
+  route: "<from> → <to>"
+  sent: "Request sent: <route> (expires in <seconds>s)"
+  sent-all: "Teleport-here request sent to <white><count></white> player(s) (expires in <seconds>s)"
+  nobody: "<red>There is nobody to send a request to."
+  request: "<player> requests to teleport: <route><newline><accept> <dark_gray>|</dark_gray> <deny>"
+  button:
+    accept: "<green><bold>[Accept]"
+    accept-hover: "<green>Click to accept"
+    deny: "<red><bold>[Deny]"
+    deny-hover: "<red>Click to deny"
+  accepted: "<green>Request accepted:</green> <route>"
+  denied: "<red>Request denied:</red> <route>"
+  # "sent" is read by whoever made the request, "incoming" by whoever received it
+  expired:
+    sent: "Your request to <player> expired: <route>"
+    incoming: "Request from <player> expired: <route>"
+  cancelled:
+    sent: "<red>Teleport from your request to <player> was cancelled:</red> <route>"
+    incoming: "<red>Teleport from <player>'s request was cancelled:</red> <route>"
+  self: "<red>You cannot send a request to yourself."
+  already-pending: "<red>You already have a pending request to <player>."
+  cooldown: "<red>Wait <white><seconds>s</white> before sending another request."
+  no-request: "<red>You have no pending request from <player>."
+  no-longer-valid: "<red>That request is no longer valid."
+  withdrawn:
+    sent: "You cancelled your request to <player>: <route>"
+    incoming: "<player> cancelled their request to you: <route>"
+  no-outgoing: "<red>You have no pending request to <player>."
+  left:
+    sent: "Your request to <player> was cancelled, they left the server."
+    incoming: "<player>'s request to you was cancelled, they left the server."
