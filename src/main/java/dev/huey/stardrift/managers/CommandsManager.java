@@ -6,6 +6,8 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.bases.Subcommand;
+import dev.huey.stardrift.commands.GiveSubcommand;
+import dev.huey.stardrift.commands.GravesSubcommand;
 import dev.huey.stardrift.commands.ReloadSubcommand;
 import dev.huey.stardrift.commands.TpaSubcommand;
 import dev.huey.stardrift.commands.TpacancelSubcommand;
@@ -38,6 +40,8 @@ public class CommandsManager {
 
   public CommandsManager() {
     register(new ReloadSubcommand());
+    register(new GravesSubcommand());
+    register(new GiveSubcommand());
     register(new TpaSubcommand());
     register(new TpahereSubcommand());
     register(new TpaacceptSubcommand());
@@ -61,7 +65,10 @@ public class CommandsManager {
 
     for (Subcommand subcommand : subcommands.values()) {
       if (subcommand.standalone) {
-        registrar.register(buildCommand(subcommand.name, subcommand::execute, subcommand::tabComplete));
+        registrar.register(buildCommand(
+          subcommand.name,
+          (sender, args) -> execute(subcommand, sender, args),
+          (sender, args) -> subcommand.isEnabled() ? subcommand.tabComplete(sender, args) : List.of()));
       }
     }
   }
@@ -112,7 +119,7 @@ public class CommandsManager {
       Placeholder.unparsed("authors", String.join(", ", meta.getAuthors()))));
 
     for (Subcommand subcommand : subcommands.values()) {
-      if (subcommand.isListed(sender)) {
+      if (subcommand.isEnabled() && subcommand.isListed(sender)) {
         sender.sendMessage(Trans.$("help.entry",
           Placeholder.unparsed("syntax", subcommand.syntax(label)),
           Placeholder.component("description", Trans.$("help.commands." + subcommand.name))));
@@ -134,7 +141,16 @@ public class CommandsManager {
       return;
     }
 
-    subcommand.execute(sender, Arrays.copyOfRange(args, 1, args.length));
+    execute(subcommand, sender, Arrays.copyOfRange(args, 1, args.length));
+  }
+
+  // A subcommand of a disabled feature says so instead of running.
+  public void execute(Subcommand subcommand, CommandSender sender, String[] args) {
+    if (!subcommand.isEnabled()) {
+      sender.sendMessage(Trans.$(Prefix.system, "feature.disabled"));
+      return;
+    }
+    subcommand.execute(sender, args);
   }
 
   public List<String> suggest(CommandSender sender, String[] args) {
@@ -142,7 +158,7 @@ public class CommandsManager {
       String prefix = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
       List<String> names = new ArrayList<>();
       for (Subcommand subcommand : subcommands.values()) {
-        if (subcommand.name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
+        if (subcommand.isEnabled() && subcommand.name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
           names.add(subcommand.name);
         }
       }
@@ -150,7 +166,7 @@ public class CommandsManager {
     }
 
     Subcommand subcommand = subcommands.get(args[0].toLowerCase(Locale.ROOT));
-    if (subcommand == null) {
+    if (subcommand == null || !subcommand.isEnabled()) {
       return List.of();
     }
     return subcommand.tabComplete(sender, Arrays.copyOfRange(args, 1, args.length));

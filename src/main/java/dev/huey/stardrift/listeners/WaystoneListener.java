@@ -1,6 +1,7 @@
 package dev.huey.stardrift.listeners;
 
 import dev.huey.stardrift.Stardrift;
+import dev.huey.stardrift.managers.ConfigManager.Feature;
 import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.managers.WaystoneManager;
 import dev.huey.stardrift.utils.Effects;
@@ -8,6 +9,7 @@ import dev.huey.stardrift.utils.Trans;
 import java.util.List;
 import org.bukkit.Chunk;
 import org.bukkit.GameMode;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
@@ -44,6 +46,12 @@ public class WaystoneListener implements Listener {
   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
   public void onPlace(BlockPlaceEvent ev) {
     if (Stardrift.waystoneManager.themeOf(ev.getItemInHand()) == null) {
+      return;
+    }
+    if (!Stardrift.configManager.isEnabled(Feature.waystone)) {
+      ev.setCancelled(true);
+      Effects.deny(ev.getPlayer());
+      ev.getPlayer().sendMessage(Trans.$(Prefix.system, "feature.disabled"));
       return;
     }
     Block base = ev.getBlockPlaced();
@@ -83,7 +91,8 @@ public class WaystoneListener implements Listener {
     Action action = ev.getAction();
     Player pl = ev.getPlayer();
     // Cancelled clicks on a block are those a protection plugin refused.
-    if ((action != Action.LEFT_CLICK_BLOCK && action != Action.RIGHT_CLICK_BLOCK)
+    if (!Stardrift.configManager.isEnabled(Feature.waystone)
+        || (action != Action.LEFT_CLICK_BLOCK && action != Action.RIGHT_CLICK_BLOCK)
         || ev.useInteractedBlock() == Event.Result.DENY
         || pl.getGameMode() == GameMode.SPECTATOR) {
       return;
@@ -100,9 +109,15 @@ public class WaystoneListener implements Listener {
       return;
     }
     ev.setCancelled(true);
+    if (ev.getItem() != null && ev.getItem().getType() == Material.COMPASS) {
+      Stardrift.waystoneManager.linkCompass(pl, ev.getHand(), waystone);
+      return;
+    }
     if (ev.getHand() == EquipmentSlot.HAND) {
-      Effects.waystoneOpen(base);
+      Effects.waystoneOpen(pl, base);
       Stardrift.waystoneMenuManager.open(pl, waystone);
+      Stardrift.menuManager.limitDistance(
+        pl, waystone.center(), Stardrift.configManager.getWaystoneMenuDistance());
     }
   }
 

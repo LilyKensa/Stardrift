@@ -1,12 +1,18 @@
 package dev.huey.stardrift.managers;
 
 import dev.huey.stardrift.Stardrift;
+import dev.huey.stardrift.managers.ConfigManager.Feature;
 import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.managers.WaystoneThemeManager.Theme;
 import dev.huey.stardrift.utils.Effects;
 import dev.huey.stardrift.utils.Heads;
 import dev.huey.stardrift.utils.Players;
+import dev.huey.stardrift.utils.Saves;
+import dev.huey.stardrift.utils.Spots;
 import dev.huey.stardrift.utils.Trans;
+import dev.huey.stardrift.utils.Worlds;
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.LodestoneTracker;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -22,6 +28,7 @@ import java.util.UUID;
 import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
@@ -37,6 +44,7 @@ import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -101,6 +109,12 @@ public class WaystoneManager {
       return world + "," + x + "," + y + "," + z;
     }
 
+    /** The middle of the waystone, or null while its world is not loaded. */
+    public Location center() {
+      World loaded = Bukkit.getWorld(world);
+      return loaded == null ? null : new Location(loaded, x + 0.5, y + 1, z + 0.5);
+    }
+
     public Component displayName() {
       if (name != null) {
         return Trans.$("waystone.name", Placeholder.component("name", Component.text(name)));
@@ -113,20 +127,7 @@ public class WaystoneManager {
     }
 
     public Component dimensionName() {
-      Component name;
-      World loaded = Bukkit.getWorld(world);
-      if (loaded == null) {
-        name = Trans.$("waystone.dimension.unknown");
-      }
-      else {
-        name = switch (loaded.getEnvironment()) {
-          case NORMAL -> Trans.$("waystone.dimension.overworld");
-          case NETHER -> Trans.$("waystone.dimension.nether");
-          case THE_END -> Trans.$("waystone.dimension.end");
-          default -> Component.text(loaded.getName());
-        };
-      }
-      return name.color(null);
+      return Worlds.name(world);
     }
   }
 
@@ -151,16 +152,12 @@ public class WaystoneManager {
   public static final int maxNameLength = 50;
   public static final int maxGroupNameLength = 32;
 
-  private static final Set<Material> unsafeSpace = Set.of(
-    Material.FIRE, Material.SOUL_FIRE, Material.POWDER_SNOW, Material.SWEET_BERRY_BUSH,
-    Material.WITHER_ROSE, Material.COBWEB, Material.NETHER_PORTAL, Material.END_PORTAL);
-  private static final Set<Material> unsafeGround = Set.of(
-    Material.MAGMA_BLOCK, Material.CACTUS, Material.CAMPFIRE, Material.SOUL_CAMPFIRE);
-
   public final NamespacedKey themeKey = new NamespacedKey(Stardrift.inst, "waystone_theme");
   public final NamespacedKey visibilityKey = new NamespacedKey(Stardrift.inst, "waystone_visibility");
   public final NamespacedKey groupKey = new NamespacedKey(Stardrift.inst, "waystone_group");
   public final NamespacedKey protectKey = new NamespacedKey(Stardrift.inst, "waystone_protect");
+  public final NamespacedKey compassKey = new NamespacedKey(Stardrift.inst, "waystone_compass");
+  public static final long compassInterval = 20;
   public final File file = new File(Stardrift.inst.getDataFolder(), "waystones.yml");
   public final YamlConfiguration data = new YamlConfiguration();
 
@@ -170,19 +167,24 @@ public class WaystoneManager {
   public WaystoneManager() {
     load();
     registerRecipes();
+    startCompassCheck();
   }
 
   public void registerRecipes() {
+    boolean enabled = Stardrift.configManager.isEnabled(Feature.waystone);
     for (Theme theme : Stardrift.waystoneThemeManager.all()) {
       NamespacedKey key = new NamespacedKey(Stardrift.inst, "waystone_" + theme.id);
+      // Also run on reload: replacing the recipe picks up translation changes and the enabled option.
+      Bukkit.removeRecipe(key);
+      if (!enabled) {
+        continue;
+      }
+
       ShapedRecipe recipe = new ShapedRecipe(key, createItem(theme));
       recipe.shape(" E ", " L ", "XXX");
       recipe.setIngredient('E', Material.ENDER_EYE);
       recipe.setIngredient('L', Material.LODESTONE);
       recipe.setIngredient('X', theme.ingredient);
-
-      // Also run on reload: replacing the recipe picks up translation changes.
-      Bukkit.removeRecipe(key);
       Bukkit.addRecipe(recipe);
     }
   }
@@ -234,12 +236,10 @@ public class WaystoneManager {
 
   /** The base of the waystone this block belongs to, or null. */
   public Block findBase(Block block) {
-    if (block.getType() == Material.BARRIER && at(block) != null) {
-      return block;
-    }
+    if (at(block) != null) return block;
     Block below = block.getRelative(BlockFace.DOWN);
-    Waystone waystone = at(below);
-    return waystone != null && block.getType() == waystone.theme.block ? below : null;
+    if (at(below) != null) return below;
+    return null;
   }
 
   public boolean isPart(Block block) {
@@ -316,14 +316,19 @@ public class WaystoneManager {
     return Players.isAdmin(pl) || pl.getUniqueId().equals(waystone.owner);
   }
 
+  /**
+   * Owners see their own waystones. Admins see everything only in creative mode, so they can play
+   * like anyone else otherwise.
+   */
   public boolean isVisible(Player pl, Waystone waystone) {
-    if (canEdit(pl, waystone)) {
+    if (pl.getUniqueId().equals(waystone.owner)) {
       return true;
     }
+    boolean seesAll = Players.isAdmin(pl) && pl.getGameMode() == GameMode.CREATIVE;
     return switch (waystone.visibility) {
       case publicly -> true;
-      case discoverable -> waystone.discovered.contains(pl.getUniqueId());
-      case privately -> false;
+      case discoverable -> seesAll || waystone.discovered.contains(pl.getUniqueId());
+      case privately -> seesAll;
     };
   }
 
@@ -479,6 +484,11 @@ public class WaystoneManager {
   public void teleport(
     Player pl, Waystone waystone, BooleanSupplier allowed, Runnable onSuccess
   ) {
+    if (!Stardrift.configManager.isEnabled(Feature.waystone)) {
+      Effects.deny(pl);
+      pl.sendMessage(Trans.$(Prefix.system, "feature.disabled"));
+      return;
+    }
     long cooldown = Stardrift.cooldownManager.remainingSeconds(pl.getUniqueId(), cooldownKey);
     if (cooldown > 0) {
       Effects.deny(pl);
@@ -540,9 +550,7 @@ public class WaystoneManager {
     for (int height : new int[] {0, -1, 1}) {
       for (int[] side : sides) {
         Block feet = base.getRelative(side[0], height, side[1]);
-        Block ground = feet.getRelative(BlockFace.DOWN);
-        if (isFree(feet) && isFree(feet.getRelative(BlockFace.UP))
-          && ground.getType().isSolid() && !unsafeGround.contains(ground.getType())) {
+        if (Spots.isSafe(feet)) {
           Location spot = feet.getLocation().add(0.5, 0, 0.5);
           return spot.setDirection(
             base.getLocation().add(0.5, 0, 0.5).subtract(spot).toVector().setY(0));
@@ -550,13 +558,78 @@ public class WaystoneManager {
       }
     }
     Block above = base.getRelative(0, 2, 0);
-    return isFree(above) && isFree(above.getRelative(BlockFace.UP))
+    return Spots.isFree(above) && Spots.isFree(above.getRelative(BlockFace.UP))
       ? above.getLocation().add(0.5, 0, 0.5)
       : null;
   }
 
-  private boolean isFree(Block block) {
-    return block.isPassable() && !block.isLiquid() && !unsafeSpace.contains(block.getType());
+  /** Starts the task that makes compasses spin once their waystone is gone. */
+  public void startCompassCheck() {
+    Bukkit.getScheduler().runTaskTimer(Stardrift.inst, this::checkCompasses, compassInterval, compassInterval);
+  }
+
+  private void checkCompasses() {
+    for (Player pl : Bukkit.getOnlinePlayers()) {
+      ItemStack[] contents = pl.getInventory().getContents();
+      for (int slot = 0; slot < contents.length; slot++) {
+        ItemStack item = contents[slot];
+        if (item == null || item.getType() != Material.COMPASS) {
+          continue;
+        }
+        String id = item.getItemMeta().getPersistentDataContainer()
+          .get(compassKey, PersistentDataType.STRING);
+        if (id != null && !waystones.containsKey(id)) {
+          pl.getInventory().setItem(slot, loseCompass(item));
+        }
+      }
+    }
+  }
+
+  /** Clears the target, so the compass spins randomly like a lodestone compass whose lodestone is gone. */
+  private ItemStack loseCompass(ItemStack compass) {
+    compass.setData(DataComponentTypes.LODESTONE_TRACKER,
+      LodestoneTracker.lodestoneTracker().tracked(false).build());
+    compass.editMeta(meta -> {
+      meta.lore(List.of(Trans.$("waystone.compass.lost-lore").decoration(TextDecoration.ITALIC, false)));
+      meta.getPersistentDataContainer().remove(compassKey);
+    });
+    return compass;
+  }
+
+  /**
+   * Points one compass from the given hand at the waystone, like a lodestone compass.
+   * It is not tied to a lodestone block, so it keeps pointing until the waystone is removed
+   * and {@link #checkCompasses} makes it spin.
+   */
+  public void linkCompass(Player pl, EquipmentSlot hand, Waystone waystone) {
+    Location target = waystone.center();
+    ItemStack held = pl.getInventory().getItem(hand);
+    if (target == null || held.getType() != Material.COMPASS) {
+      return;
+    }
+    pl.swingHand(hand);
+    ItemStack compass = held.asOne();
+    compass.setData(DataComponentTypes.LODESTONE_TRACKER,
+      LodestoneTracker.lodestoneTracker().location(target).tracked(false).build());
+    compass.editMeta(meta -> {
+      // A tracked compass is always called "Lodestone Compass" unless it has a custom name.
+      meta.customName(Trans.$("waystone.compass.name").decoration(TextDecoration.ITALIC, false));
+      meta.lore(List.of(Trans.$("waystone.compass.lore",
+        Placeholder.component("name", waystone.displayName()))
+        .decoration(TextDecoration.ITALIC, false)));
+      meta.getPersistentDataContainer().set(compassKey, PersistentDataType.STRING, waystone.key());
+    });
+
+    if (held.getAmount() <= 1) {
+      pl.getInventory().setItem(hand, compass);
+    } else {
+      held.subtract();
+      pl.getInventory().addItem(compass).values().forEach(
+        left -> pl.getWorld().dropItemNaturally(pl.getLocation(), left));
+    }
+    Effects.success(pl);
+    pl.sendMessage(Trans.$(Prefix.waystone, "waystone.compass.linked",
+      Placeholder.component("name", waystone.displayName())));
   }
 
   /** The name given to the item, or null when it has none. Longer names are cut off. */
@@ -659,7 +732,7 @@ public class WaystoneManager {
 
   private void save() {
     try {
-      data.save(file);
+      Saves.write(data, file);
     } catch (IOException e) {
       Stardrift.inst.getLogger().log(Level.SEVERE, "Could not save " + file.getName(), e);
     }

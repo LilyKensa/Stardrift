@@ -3,13 +3,14 @@ package dev.huey.stardrift.commands;
 import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.bases.Subcommand;
 import dev.huey.stardrift.bases.TargetSubcommand;
+import dev.huey.stardrift.managers.ConfigManager.Feature;
 import dev.huey.stardrift.managers.TpaManager;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
-@Subcommand.Info(name = "tpahere", standalone = true)
+@Subcommand.Info(name = "tpahere", standalone = true, feature = Feature.tpa)
 public class TpahereSubcommand extends TargetSubcommand {
 
   public static final String everyone = "*";

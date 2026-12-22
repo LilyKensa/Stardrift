@@ -27,7 +27,8 @@ public final class Effects {
   }
 
   /** Waystone block sounds are heard by everyone nearby. */
-  public static void waystoneOpen(Block base) {
+  public static void waystoneOpen(Player pl, Block base) {
+    pl.swingMainHand();
     at(base, Sound.BLOCK_GRINDSTONE_USE, 1f, 1.112f);
   }
 
@@ -37,6 +38,28 @@ public final class Effects {
 
   public static void discover(Player pl) {
     to(pl, Sound.BLOCK_BEACON_ACTIVATE, 1f);
+  }
+
+  /** A grave appears: a soul slips out. Everyone nearby sees and hears it. */
+  public static void graveCreate(Location location) {
+    location.getWorld().playSound(location, Sound.PARTICLE_SOUL_ESCAPE, SoundCategory.BLOCKS, 1f, 1f);
+    particles(Particle.SOUL, location.clone().add(0, 0.5, 0), 20, 0.02);
+  }
+
+  public static void graveOpen(Player pl) {
+    pl.swingMainHand();
+    to(pl, Sound.BLOCK_ENDER_CHEST_OPEN, 1f);
+  }
+
+  /** A grave is emptied or destroyed. */
+  public static void graveBreak(Location location) {
+    location.getWorld().playSound(location, Sound.BLOCK_BONE_BLOCK_BREAK, SoundCategory.BLOCKS, 1f, 0.8f);
+    particles(Particle.SOUL, location.clone().add(0, 0.5, 0), 30, 0.05);
+  }
+
+  /** Something was taken out of a grave. */
+  public static void take(Player pl) {
+    to(pl, Sound.ENTITY_ITEM_PICKUP, 0.5f);
   }
 
   public static void click(Player pl) {

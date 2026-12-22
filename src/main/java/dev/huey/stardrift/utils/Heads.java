@@ -7,6 +7,7 @@ import java.util.Base64;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 
@@ -27,6 +28,26 @@ public final class Heads {
       UUID.nameUUIDFromBytes(seed.getBytes(StandardCharsets.UTF_8)));
     profile.setProperty(new ProfileProperty("textures", value));
     meta.setPlayerProfile(profile);
+  }
+
+  /** The base64 "textures" value of the player's skin, or null when the server has none. */
+  public static String skinOf(Player pl) {
+    for (ProfileProperty property : pl.getPlayerProfile().getProperties()) {
+      if (property.getName().equals("textures")) {
+        return property.getValue();
+      }
+    }
+    return null;
+  }
+
+  /** A head wearing a player's skin. Without a known skin it is looked up by the player's id. */
+  public static ItemStack ofPlayer(UUID id, String skin) {
+    if (skin != null) {
+      return fromValue(skin);
+    }
+    ItemStack item = ItemStack.of(Material.PLAYER_HEAD);
+    item.editMeta(SkullMeta.class, meta -> meta.setOwningPlayer(Bukkit.getOfflinePlayer(id)));
+    return item;
   }
 
   /** A head wearing the skin at textures.minecraft.net/texture/(hash). */

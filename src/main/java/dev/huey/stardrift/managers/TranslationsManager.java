@@ -15,7 +15,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 public class TranslationsManager {
 
   /** The names double as keys under {@code prefix:}. */
-  public enum Prefix { system, tpa, waystone }
+  public enum Prefix { system, tpa, waystone, grave, scroll }
 
   public static final String langDir = "lang";
 

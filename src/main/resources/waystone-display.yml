@@ -2,17 +2,19 @@
 #   key: which entry of the theme's display section to show
 #   offset: position from the lower north-west corner of the base block
 #   scale: size of the item
+#   anchor: blocks above the base where the entity is spawned (0 base, 1 middle, 2 top). The offset
+#           stays relative to the base block; the anchor only decides which block lights the part.
 parts:
-  - { key: base2, offset: [0.5, 0.5, 0.5], scale: 1.0 }
-  - { key: base1, offset: [0.5, 0.755, 0.5], scale: 0.6875 }
-  - { key: base3, offset: [0.5, 1.235, 0.5], scale: 0.9375 }
+  - { key: base2, offset: [0.5, 0.5, 0.5], scale: 1.0, anchor: 0 }
+  - { key: base1, offset: [0.5, 0.755, 0.5], scale: 0.6875, anchor: 0.6 }
+  - { key: base3, offset: [0.5, 1.235, 0.5], scale: 0.9375, anchor: 0.8 }
   # Eight heads covering the top block
-  - { key: middle1, offset: [0.7505, 2.0005, 0.2495], scale: 1.002 }
-  - { key: middle1, offset: [0.2495, 1.4995, 0.7505], scale: 1.002 }
-  - { key: middle2, offset: [0.2495, 2.0005, 0.2495], scale: 1.002 }
-  - { key: middle2, offset: [0.7505, 1.4995, 0.7505], scale: 1.002 }
-  - { key: middle3, offset: [0.2495, 1.4995, 0.2495], scale: 1.002 }
-  - { key: middle3, offset: [0.7505, 2.0005, 0.7505], scale: 1.002 }
-  - { key: middle4, offset: [0.2495, 2.0005, 0.7505], scale: 1.002 }
-  - { key: middle4, offset: [0.7505, 1.4995, 0.2495], scale: 1.002 }
-  - { key: top, offset: [0.5, 2.177, 0.5], scale: 0.9375 }
+  - { key: middle1, offset: [0.7505, 2.0005, 0.2495], scale: 1.002, anchor: 0.99 }
+  - { key: middle1, offset: [0.2495, 1.4995, 0.7505], scale: 1.002, anchor: 0.99 }
+  - { key: middle2, offset: [0.2495, 2.0005, 0.2495], scale: 1.002, anchor: 0.99 }
+  - { key: middle2, offset: [0.7505, 1.4995, 0.7505], scale: 1.002, anchor: 0.99 }
+  - { key: middle3, offset: [0.2495, 1.4995, 0.2495], scale: 1.002, anchor: 0.99 }
+  - { key: middle3, offset: [0.7505, 2.0005, 0.7505], scale: 1.002, anchor: 0.99 }
+  - { key: middle4, offset: [0.2495, 2.0005, 0.7505], scale: 1.002, anchor: 0.99 }
+  - { key: middle4, offset: [0.7505, 1.4995, 0.2495], scale: 1.002, anchor: 0.99 }
+  - { key: top, offset: [0.5, 2.177, 0.5], scale: 0.9375, anchor: 2 }

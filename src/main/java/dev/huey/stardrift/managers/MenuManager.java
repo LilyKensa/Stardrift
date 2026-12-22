@@ -5,17 +5,22 @@ import dev.huey.stardrift.utils.Effects;
 import dev.huey.stardrift.utils.Heads;
 import dev.huey.stardrift.utils.Trans;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.kyori.adventure.text.Component;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.ItemStack;
 import xyz.xenondevs.invui.Click;
 import xyz.xenondevs.invui.gui.Gui;
@@ -36,13 +41,64 @@ public class MenuManager {
 
   // Texture hashes of the arrow heads
   public static final String upArrow =
-    "365fc0426230a2e88df29d2d8ec4512e6dbdbc0777b4b83cdda2ede81864d6";
+    "6ccbf9883dd359fdf2385c90a459d737765382ec4117b04895ac4dc4b60fc";
   public static final String downArrow =
-    "4e8ba7863b15a5e40fa7da9629bb866aa22699553e931df1f693cbb1c9f3b6";
+    "72431911f4178b4d2b413aa7f5c78ae4447fe9246943c31df31163c0e043e0d6";
   public static final String leftArrow =
-    "d59be1557201c7ff1a0b3696d19eab4104880d6a9cdb4d5fa21b6daa9db2d1";
+    "37aee9a75bf0df7897183015cca0b2a7d755c63388ff01752d5f4419fc645";
   public static final String rightArrow =
-    "42b0c07fa0e89237d679e13116b5aa75aebb34e9c968c6badb251e127bdd5b1";
+    "682ad1b9cb4dd21259c0d75aa315ff389c3cef752be3949338164bac84a96e";
+
+  // Ticks between checks of how far menu viewers are from what they opened
+  private static final int watchInterval = 10;
+
+  private final Map<UUID, Anchor> anchors = new HashMap<>();
+
+  private record Anchor(Location location, double distance, boolean[] missed) {}
+
+  public MenuManager() {
+    Stardrift.inst.getServer().getScheduler()
+      .runTaskTimer(Stardrift.inst, this::checkDistances, watchInterval, watchInterval);
+  }
+
+  /**
+   * Closes whatever menu the player has open when they get further than {@code distance} blocks from
+   * {@code location} (or leave its world). It follows the player through menus that replace each
+   * other, and stops once they have no menu open for a moment.
+   *
+   * @param distance in blocks; 0 or less, or a null location, does nothing
+   */
+  public void limitDistance(Player pl, Location location, double distance) {
+    if (location == null || distance <= 0) {
+      anchors.remove(pl.getUniqueId());
+      return;
+    }
+    anchors.put(pl.getUniqueId(), new Anchor(location, distance, new boolean[1]));
+  }
+
+  private void checkDistances() {
+    anchors.entrySet().removeIf(entry -> {
+      Player pl = Stardrift.inst.getServer().getPlayer(entry.getKey());
+      if (pl == null) {
+        return true;
+      }
+      Anchor anchor = entry.getValue();
+      if (pl.getOpenInventory().getTopInventory().getType() == InventoryType.CRAFTING) {
+        // Two misses in a row, because a menu replacing another is briefly not open.
+        boolean gone = anchor.missed[0];
+        anchor.missed[0] = true;
+        return gone;
+      }
+      anchor.missed[0] = false;
+      Location at = pl.getLocation();
+      if (at.getWorld().equals(anchor.location.getWorld())
+          && at.distanceSquared(anchor.location) <= anchor.distance * anchor.distance) {
+        return false;
+      }
+      pl.closeInventory();
+      return true;
+    });
+  }
 
   public ItemBuilder icon(Material material, Component name, List<Component> lore) {
     return new ItemBuilder(material).setName(name).addLoreLines(lore);
@@ -186,6 +242,11 @@ public class MenuManager {
     });
   }
 
+  /** Opens a menu built elsewhere, like the grave's inventory layout. */
+  public void openGui(Player pl, Component title, Gui gui, Runnable onBack) {
+    later(pl, () -> open(pl, title, gui, onBack));
+  }
+
   public void close(Player pl) {
     later(pl, pl::closeInventory);
   }
@@ -214,7 +275,7 @@ public class MenuManager {
     });
   }
 
-  private Item filler() {
+  public Item filler() {
     return Item.simple(new ItemBuilder(Material.BLACK_STAINED_GLASS_PANE).hideTooltip(true));
   }
 

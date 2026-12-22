@@ -36,8 +36,11 @@ public class WaystoneThemeManager {
     }
   }
 
-  /** One item display. The offset is from the lower corner of the base block. */
-  public record Part(String key, Vector3f offset, float scale) {
+  /**
+   * One item display. The offset is from the lower corner of the base block. The anchor is how many
+   * blocks above the base the entity itself is spawned (0 base, 1 middle, 2 top), which decides its light.
+   */
+  public record Part(String key, Vector3f offset, float scale, float anchor) {
   }
 
   public static final String themesFile = "waystone-themes.yml";
@@ -133,7 +136,8 @@ public class WaystoneThemeManager {
             ((Number) offset.get(0)).floatValue(),
             ((Number) offset.get(1)).floatValue(),
             ((Number) offset.get(2)).floatValue()),
-          scale.floatValue()));
+          scale.floatValue(),
+          entry.get("anchor") instanceof Number anchor ? anchor.floatValue() : 0));
       } else {
         warn("Skipping a malformed part in " + layoutFile + ": " + entry);
       }

@@ -210,7 +210,9 @@ public class TpaManager {
 
     target.sendMessage(Trans.$(Prefix.tpa, "tpa.request",
       Players.placeholder("player", sender, target),
-      request.route(target),
+      request.route(target)));
+    // A separate message, so the buttons line gets the prefix too.
+    target.sendMessage(Trans.$(Prefix.tpa, "tpa.request-buttons",
       button("accept", request, timeout, true),
       button("deny", request, timeout, false)));
     Effects.ding(target);

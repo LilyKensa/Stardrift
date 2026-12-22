@@ -1,5 +1,7 @@
 package dev.huey.stardrift.bases;
 
+import dev.huey.stardrift.Stardrift;
+import dev.huey.stardrift.managers.ConfigManager.Feature;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -17,10 +19,14 @@ public abstract class Subcommand {
 
     /** Also registers {@code /<name>} next to {@code /stardrift <name>}. */
     boolean standalone() default false;
+
+    /** The feature this belongs to. The command stops working while the feature is disabled. */
+    Feature feature() default Feature.none;
   }
 
   public final String name;
   public final boolean standalone;
+  public final Feature feature;
 
   public Subcommand() {
     Info info = getClass().getAnnotation(Info.class);
@@ -29,6 +35,12 @@ public abstract class Subcommand {
     }
     name = info.name();
     standalone = info.standalone();
+    feature = info.feature();
+  }
+
+  /** Read on every use, so reloading the config switches it without a restart. */
+  public boolean isEnabled() {
+    return Stardrift.configManager.isEnabled(feature);
   }
 
   /** Permission checks belong in the body, since usage may differ by role. */

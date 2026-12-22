@@ -28,6 +28,8 @@ public class TeleportManager {
     public Prefix prefix;
     public Supplier<Location> destination;
     public Warmup warmup;
+    /** Whether the place left behind is added to the player's position history. */
+    public boolean record;
     public Consumer<Result> onEnd;
     public Location origin;
     public Location restingSpot;
@@ -47,6 +49,14 @@ public class TeleportManager {
   public void start(
     Player pl, Prefix prefix, Supplier<Location> destination, Warmup warmup, Consumer<Result> onEnd
   ) {
+    start(pl, prefix, destination, warmup, true, onEnd);
+  }
+
+  /** @param record false for teleports that must not be rewound, like the rewind scroll's own */
+  public void start(
+    Player pl, Prefix prefix, Supplier<Location> destination, Warmup warmup, boolean record,
+    Consumer<Result> onEnd
+  ) {
     cancel(pl, Result.replaced);
 
     Pending teleport = new Pending();
@@ -54,6 +64,7 @@ public class TeleportManager {
     teleport.prefix = prefix;
     teleport.destination = destination;
     teleport.warmup = warmup;
+    teleport.record = record;
     teleport.onEnd = onEnd;
     teleport.origin = pl.getLocation();
     teleport.restingSpot = teleport.origin;
@@ -124,6 +135,9 @@ public class TeleportManager {
     teleport.pl.teleportAsync(location, PlayerTeleportEvent.TeleportCause.COMMAND)
       .thenAccept(teleported -> {
         if (teleported) {
+          if (teleport.record) {
+            Stardrift.positionManager.push(teleport.pl, departure);
+          }
           Effects.teleport(departure);
           Effects.teleport(location);
         }

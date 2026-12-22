@@ -2,6 +2,9 @@
 language: en-us
 
 tpa:
+  # Set to false to turn /tpa, /tpahere, /tpaaccept, /tpadeny and /tpacancel off
+  enabled: true
+
   # Seconds before an unanswered request expires
   timeout: 60
 
@@ -25,10 +28,72 @@ tpa:
     warmup: 3
 
 waystone:
+  # Set to false to stop waystones from being crafted, placed and used.
+  # Waystones already in the world stay protected and can still be broken.
+  enabled: true
   # Seconds after a waystone teleport before the next one
   cooldown: 10
   # Seconds the player must stand still
   warmup: 3
+  # The waystone menu closes when the player gets further than this from the waystone, in blocks.
+  # 0 turns it off
+  menu-distance: 5.0
   movement:
     restart-distance: 0.2
     cancel-distance: 4.0
+
+warp-scroll:
+  # Set to false to turn warp scrolls off. They are also off while waystones are.
+  enabled: true
+
+# Rewind and spawn scrolls are crafted from a warp scroll, so they need warp scrolls enabled too.
+rewind-scroll:
+  # Set to false to turn rewind scrolls off
+  enabled: true
+  # How many places are remembered. Each teleport by this plugin adds the place you left,
+  # and a scroll takes you back to the latest one. Rewinding itself adds nothing.
+  history: 10
+  cooldown: 10
+  warmup: 3
+  movement:
+    restart-distance: 0.2
+    cancel-distance: 4.0
+
+spawn-scroll:
+  # Set to false to turn spawn scrolls off
+  enabled: true
+  cooldown: 10
+  warmup: 3
+  movement:
+    restart-distance: 0.2
+    cancel-distance: 4.0
+
+grave:
+  # Set to false to stop new graves from appearing. Existing graves keep working until they are
+  # emptied or expire. The recovery scroll recipe needs warp scrolls to be enabled as well.
+  enabled: true
+  # How long a grave lasts before its contents pop out, like 30m, 1h30m, 45s or 2d. "never" keeps it.
+  expiry: 30m
+  # The share of the player's experience kept in the grave
+  retain-xp: 80%
+  # Whether players can look into graves that are not theirs (they cannot take anything)
+  peek: true
+  # Whether sneaking and right-clicking your own grave takes everything at once, without the menu
+  allow-fast-pickup: true
+  # Whether a new grave appears where the owner last stood safely (when known) instead of the spot
+  # where they died, which may be in lava or the void
+  safe-placement: true
+  # Whether the recovery scroll and admin teleports go to that safe spot (when known) instead of
+  # the grave itself. This only matters when safe-placement is false
+  safe-teleport: true
+  # The grave menu closes when the player gets further than this from the grave, in blocks.
+  # 0 turns it off
+  menu-distance: 5.0
+
+  # The recovery scroll: teleports its holder to their latest grave
+  recovery:
+    cooldown: 10
+    warmup: 3
+    movement:
+      restart-distance: 0.2
+      cancel-distance: 4.0

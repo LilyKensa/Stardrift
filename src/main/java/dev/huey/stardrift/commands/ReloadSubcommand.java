@@ -4,6 +4,7 @@ import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.bases.Subcommand;
 import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.utils.Players;
+import dev.huey.stardrift.utils.Recipes;
 import dev.huey.stardrift.utils.Trans;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.command.CommandSender;
@@ -27,6 +28,10 @@ public class ReloadSubcommand extends Subcommand {
     Stardrift.translationsManager.reload();
     Stardrift.waystoneManager.registerRecipes();
     Stardrift.warpScrollManager.registerRecipe();
+    Stardrift.recoveryScrollManager.registerRecipe();
+    Stardrift.rewindScrollManager.registerRecipe();
+    Stardrift.spawnScrollManager.registerRecipe();
+    Recipes.unlockAll();
     sender.sendMessage(Trans.$(Prefix.system, "command.reload.success",
       Placeholder.unparsed("locale", Stardrift.configManager.getLocale())));
   }
