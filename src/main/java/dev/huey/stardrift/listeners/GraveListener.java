@@ -61,8 +61,8 @@ public class GraveListener implements Listener {
       Stardrift.graveMenuManager.fastPickup(pl, grave);
     } else {
       Stardrift.graveMenuManager.open(pl, grave);
-      Stardrift.menuManager.limitDistance(
-        pl, grave.location(), Stardrift.configManager.getGraveMenuDistance());
+      Stardrift.menuManager.watch(
+        pl, grave.id, grave.location(), Stardrift.configManager.getGraveMenuDistance());
     }
   }
 

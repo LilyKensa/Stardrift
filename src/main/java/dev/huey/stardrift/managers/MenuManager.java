@@ -54,7 +54,7 @@ public class MenuManager {
 
   private final Map<UUID, Anchor> anchors = new HashMap<>();
 
-  private record Anchor(Location location, double distance, boolean[] missed) {}
+  private record Anchor(Object subject, Location location, double distance, boolean[] missed) {}
 
   public MenuManager() {
     Stardrift.inst.getServer().getScheduler()
@@ -62,18 +62,30 @@ public class MenuManager {
   }
 
   /**
-   * Closes whatever menu the player has open when they get further than {@code distance} blocks from
-   * {@code location} (or leave its world). It follows the player through menus that replace each
-   * other, and stops once they have no menu open for a moment.
+   * Ties the player's open menus to something in the world, like a waystone or a grave. They are
+   * closed when the player gets further than {@code distance} blocks from {@code location} (or
+   * leaves its world), and by {@link #closeFor} when the subject is gone. It follows the player
+   * through menus that replace each other, and stops once they have no menu open for a moment.
    *
-   * @param distance in blocks; 0 or less, or a null location, does nothing
+   * @param subject what {@link #closeFor} is called with, like a waystone key or a grave id
+   * @param distance in blocks; 0 or less turns the distance check off
    */
-  public void limitDistance(Player pl, Location location, double distance) {
-    if (location == null || distance <= 0) {
-      anchors.remove(pl.getUniqueId());
-      return;
-    }
-    anchors.put(pl.getUniqueId(), new Anchor(location, distance, new boolean[1]));
+  public void watch(Player pl, Object subject, Location location, double distance) {
+    anchors.put(pl.getUniqueId(), new Anchor(subject, location, distance, new boolean[1]));
+  }
+
+  /** Closes the menus of every player watching the subject, which no longer exists. */
+  public void closeFor(Object subject) {
+    anchors.entrySet().removeIf(entry -> {
+      if (!entry.getValue().subject.equals(subject)) {
+        return false;
+      }
+      Player pl = Stardrift.inst.getServer().getPlayer(entry.getKey());
+      if (pl != null) {
+        close(pl);
+      }
+      return true;
+    });
   }
 
   private void checkDistances() {
@@ -91,8 +103,9 @@ public class MenuManager {
       }
       anchor.missed[0] = false;
       Location at = pl.getLocation();
-      if (at.getWorld().equals(anchor.location.getWorld())
-          && at.distanceSquared(anchor.location) <= anchor.distance * anchor.distance) {
+      if (anchor.distance <= 0
+          || (at.getWorld().equals(anchor.location.getWorld())
+          && at.distanceSquared(anchor.location) <= anchor.distance * anchor.distance)) {
         return false;
       }
       pl.closeInventory();

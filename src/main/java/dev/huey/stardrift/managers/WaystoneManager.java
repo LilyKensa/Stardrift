@@ -650,6 +650,7 @@ public class WaystoneManager {
   }
 
   private void forget(Waystone waystone) {
+    Stardrift.menuManager.closeFor(waystone.key());
     Stardrift.waystoneDisplayManager.hide(waystone);
     waystones.remove(waystone.key());
     data.set("waystones." + waystone.key(), null);

@@ -81,8 +81,9 @@ public class WaystoneListener implements Listener {
     ev.setDropItems(false);
     ev.setExpToDrop(0);
     Stardrift.waystoneManager.remove(waystone, base, ev.getBlock());
-    ev.getBlock().getWorld().dropItemNaturally(
-      ev.getBlock().getLocation(), Stardrift.waystoneManager.createItem(waystone));
+    base.getWorld().dropItemNaturally(
+      base.getLocation().toCenterLocation(),
+      Stardrift.waystoneManager.createItem(waystone));
   }
 
   // Either click discovers a waystone; a right click also opens its menu.
@@ -116,8 +117,8 @@ public class WaystoneListener implements Listener {
     if (ev.getHand() == EquipmentSlot.HAND) {
       Effects.waystoneOpen(pl, base);
       Stardrift.waystoneMenuManager.open(pl, waystone);
-      Stardrift.menuManager.limitDistance(
-        pl, waystone.center(), Stardrift.configManager.getWaystoneMenuDistance());
+      Stardrift.menuManager.watch(
+        pl, waystone.key(), waystone.center(), Stardrift.configManager.getWaystoneMenuDistance());
     }
   }
 

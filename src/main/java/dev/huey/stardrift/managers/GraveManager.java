@@ -413,6 +413,7 @@ public class GraveManager {
 
   /** Forgets the grave and its displays, without dropping anything. */
   public void remove(Grave grave) {
+    Stardrift.menuManager.closeFor(grave.id);
     Stardrift.graveDisplayManager.hide(grave);
     graves.remove(grave.id);
     data.set("graves." + grave.id, null);

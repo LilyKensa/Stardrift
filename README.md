@@ -124,8 +124,13 @@ All messages are in `plugins/Stardrift/lang/<locale>.yml` and use [MiniMessage](
 
 ## Known issues
 
-- **Waystones can turn black when boxed in.** The waystone's decorations are display entities, which take their light level from the blocks around them. If the blocks next to the bottom of a waystone are all solid, the waystone looks completely dark. Several workarounds were tried (spawning the parts at different heights, moving the anchor to open sides, using glass as the top block), but each one either made it black elsewhere, flickered, or broke the break time, particles and sounds. Leaving a side open is the only fix for now.
-  If you have a solution, suggestions and pull requests are very welcome!
+- **Waystones can turn black when boxed in.** The waystone's decorations are display entities, which take their light level from the blocks around them. If the blocks next to the bottom of a waystone are all solid, the waystone looks completely dark. So, keep at least one side open, or if you really want to bury the bottom, add a light source below.  
+  Several workarounds were tried:
+    - Spawning the parts at different heights - made it black elsewhere
+    - Constantly moving the anchor to open sides - flickered
+    - Using glass as the top block - broke the break time, particles and sounds
+
+If you have solutions to fix the above, suggestions and pull requests are very welcome!
 
 ## About this project
 
