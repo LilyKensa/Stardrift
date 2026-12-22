@@ -1,0 +1,285 @@
+# 訊息使用 MiniMessage 格式：https://docs.advntr.dev/minimessage/format.html
+# 未指定顏色的文字為灰色。
+# 放在聊天訊息前方，用來標示來源功能
+prefix:
+  system: "[<white>☆</white><gold>Star</gold><yellow>drift</yellow>] "
+  tpa: "[<yellow>☆TPA</yellow>] "
+  waystone: "[<green>☆傳送碑</green>] "
+  grave: "[<light_purple>☆墓碑</light_purple>] "
+  scroll: "[<aqua>☆卷軸</aqua>] "
+
+waystone:
+  # 物品名稱，鍵值對應主題 ID
+  item-name:
+    andesite: "<yellow>安山岩傳送碑"
+    sand: "<yellow>沙岩傳送碑"
+    nether: "<yellow>地獄傳送碑"
+    mossy: "<yellow>青苔傳送碑"
+    deepslate: "<yellow>深板岩傳送碑"
+    copper: "<yellow>銅傳送碑"
+    prismarine: "<yellow>海磷石傳送碑"
+    tuff: "<yellow>凝灰岩傳送碑"
+    red-sand: "<yellow>紅沙岩傳送碑"
+    quartz: "<yellow>石英傳送碑"
+  # 使用羅盤右鍵點擊傳送碑
+  compass:
+    name: "<aqua>傳送碑羅盤"
+    lore: "指向 <name>"
+    lost-lore: "對應的傳送碑已消失"
+    linked: "你的羅盤現在指向 <yellow><name></yellow>。"
+  no-room: "<red>這裡沒有足夠的空間放置傳送碑。"
+  protected: "<red>此傳送碑已受保護，只有擁有者才能破壞。"
+  discovered: "已發現 <yellow><name></yellow>。"
+  gone: "<red>該傳送碑已不存在。"
+  obstructed: "<red>該傳送碑附近沒有安全的傳送落點。"
+  cooldown: "<red>請等待 <white><seconds>秒</white> 後再使用傳送碑。"
+  name: "<yellow><name>"
+  default-name: "<yellow>(<x>, <y>, <z>) / <dimension>"
+  visibility:
+    public:
+      name: "<green>公開"
+      description: "所有人皆可查看"
+    discoverable:
+      name: "<yellow>可探索"
+      description: "僅顯示曾觸碰過的玩家"
+    private:
+      name: "<red>私人"
+      description: "僅擁有者與管理員可查看"
+  # 其他人是否可以破壞傳送碑
+  protection:
+    protected:
+      name: "<green>開啟"
+      description: "僅擁有者與管理員可破壞"
+    unprotected:
+      name: "<red>關閉"
+      description: "任何人皆可破壞"
+  group:
+    name: "<gold><group>"
+    ungrouped: "<white>未分組"
+    invalid: "<red>群組名稱最多 <max> 個字元。"
+    exists: "<red>已有名為 <group> 的群組。"
+  menu:
+    entry: "<yellow><name>"
+    dimension: "維度：<white><dimension>"
+    position: "座標：<white><x>, <y>, <z>"
+    owner: "擁有者：<gold><owner>"
+    no-owner: "無"
+    visibility: "可見性：<visibility>"
+    visibility-change: "<aqua>點擊切換"
+    teleport: "<aqua>點擊傳送"
+    here: "<gold>你目前在這裡"
+    create: "<green>建立群組"
+    group-name: "輸入群組名稱..."
+    rename-title: "<dark_aqua>重新命名傳送碑"
+    rename: "變更此傳送碑的名稱"
+    move-title: "<dark_aqua>移動至群組"
+    move: "將此傳送碑移至其他群組"
+    protection: "保護：<state>"
+    protection-change: "<aqua>點擊切換"
+    delete-title: "<dark_red>刪除 <group>？"
+    reorder-groups: "<aqua>重新排序群組"
+    reorder-waystones: "<aqua>重新排序傳送碑"
+    icon-title: "群組圖示"
+    icon-slot: "<aqua>手持物品點擊此處"
+    icon-hint: "先從物品欄拿起物品，物品會保留在你身上。"
+    icon-reset: "游標為空時點擊可恢復預設。"
+    group:
+      count: "傳送碑數量：<white><count>"
+      open: "<aqua>點擊開啟"
+      rename: "<aqua>重新命名此群組"
+      icon: "<aqua>變更群組圖示"
+      remove: "<red>刪除此群組"
+
+warp-scroll:
+  item-name: "<light_purple>傳送卷軸"
+  lore:
+    use: "右鍵選擇傳送碑"
+    consumed: "傳送後會消耗"
+  missing: "<red>你需要傳送卷軸才能執行此操作。"
+  menu:
+    title: "<dark_purple>傳送卷軸"
+
+recovery-scroll:
+  item-name: "<red>回收卷軸"
+  lore:
+    use: "右鍵返回你最近的墓碑"
+    consumed: "傳送後會消耗"
+  missing: "<red>你需要回收卷軸才能執行此操作。"
+
+rewind-scroll:
+  item-name: "<aqua>回溯卷軸"
+  lore:
+    use: "右鍵返回你上次傳送的出發地"
+    consumed: "傳送後會消耗"
+  missing: "<red>你需要回溯卷軸才能執行此操作。"
+  empty: "<red>沒有可返回的紀錄。"
+  obstructed: "<red>該地點沒有安全的傳送落點，已清除此紀錄。"
+  cooldown: "<red>請等待 <white><seconds>秒</white> 後再使用回溯卷軸。"
+
+spawn-scroll:
+  item-name: "<green>重生點卷軸"
+  lore:
+    use: "右鍵返回你的重生點"
+    consumed: "傳送後會消耗"
+  missing: "<red>你需要重生點卷軸才能執行此操作。"
+  obstructed: "<red>你的重生點沒有安全的傳送落點。"
+  cooldown: "<red>請等待 <white><seconds>秒</white> 後再使用重生點卷軸。"
+
+grave:
+  # 墓碑上方的文字
+  display:
+    name: "<red>☠ <player>"
+    count: "物品：<white><items></white> | 經驗：<white><xp>"
+  expiry:
+    left: "<white><time></white> 後過期"
+    never: "永不過期"
+  created: "你的墓碑位於 <white><x>, <y>, <z></white>（<dimension>）。<expiry>"
+  expired: "<red>你位於 <white><x>, <y>, <z></white>（<dimension>）的墓碑已過期，內容物已掉落。"
+  private: "<red>你無法查看此墓碑。"
+  gone: "<red>該墓碑已不存在。"
+  none: "<red>你沒有可前往的墓碑。"
+  obstructed: "<red>你的墓碑附近沒有安全的傳送落點。"
+  cooldown: "<red>請等待 <white><seconds>秒</white> 後再使用回收卷軸。"
+  no-room: "<red>你沒有足夠的空間放置該物品。"
+  full: "<red>你的物品欄已滿，因此有 <white><count></white> 組物品留在墓碑中。"
+  all-taken: "<green>你已取出墓碑中的所有物品。"
+  destroyed: "你已摧毀墓碑，物品已掉落。"
+  menu:
+    title: "<dark_red><player> 的墓碑"
+    take: "<aqua>點擊取出"
+    take-all: "<green>全部取出"
+    take-all-description: "將所有物品放回原本位置"
+    destroy: "<red>摧毀墓碑"
+    destroy-description: "破壞墓碑並掉落剩餘物品"
+    xp: "經驗值：<white><xp>"
+    take-xp: "<aqua>點擊僅取出經驗值"
+    view-only: "<yellow>你只能檢視"
+  admin:
+    header: "現存墓碑：<white><count>"
+    entry: "| <gold><id></gold> <yellow><owner></yellow> <white><x>, <y>, <z></white> <dimension> - <white><items></white> 件物品、<white><xp></white> 經驗 - <expiry> <view> <tp>"
+    none: "目前沒有任何墓碑。"
+    not-found: "<red>找不到符合 <white><id></white> 的單一墓碑。"
+    view: "<aqua>[檢視]"
+    view-hover: "<aqua>開啟此墓碑"
+    tp: "<green>[傳送]"
+    tp-hover: "<green>傳送至此墓碑"
+    never-expires: "<red>此墓碑永不過期，無法延後。"
+    destroyed-all: "你已摧毀 <white><count></white> 座墓碑，物品已掉落。"
+    menu:
+      title: "<dark_red>墓碑管理"
+      options-title: "<dark_red>墓碑 <id>"
+      entry: "<red>☠ <player>"
+      id: "編號：<white><id>"
+      location: "位置：<white><x>, <y>, <z></white> <dimension>"
+      open: "<aqua>點擊查看選項"
+      view: "<aqua>檢視"
+      view-description: "以擁有者身分開啟此墓碑"
+      teleport: "<green>傳送"
+      teleport-description: "直接傳送至此墓碑"
+      delay: "<yellow>延後過期"
+      delay-description: "<aqua>左鍵：+<short>，右鍵：+<long>"
+      destroy: "<red>摧毀墓碑"
+      destroy-description: "破壞墓碑並掉落其中物品"
+      destroy-title: "<dark_red>摧毀墓碑？"
+      destroy-all: "<red>摧毀所有墓碑"
+      destroy-all-description: "破壞每座墓碑並掉落其中物品"
+      destroy-all-title: "<dark_red>摧毀所有墓碑？"
+
+dimension:
+  overworld: "主世界"
+  nether: "地獄"
+  end: "終界"
+  unknown: "未知世界"
+
+feature:
+  disabled: "<red>此伺服器已停用該功能。"
+
+menu:
+  previous: "<white>上一頁"
+  next: "<white>下一頁"
+  back: "<white>返回"
+  confirm: "<green>確認"
+  up: "<white>向上捲動"
+  down: "<white>向下捲動"
+  reorder:
+    pick: "<aqua>點擊拿起"
+    selected: "<gold>已拿起，再次點擊放回"
+    insert: "<aqua>點擊將拿起的項目移至此處之前"
+    end: "<aqua>將拿起的項目移至最末端"
+
+player:
+  self: "<aqua><player>"
+  other: "<gold><player>"
+
+
+help:
+  header: "<bold><gold>Star</gold><yellow>drift</yellow></bold> <white>v<version></white> 作者：<white><authors>"
+  entry: "| <aqua><syntax></aqua> - <description>"
+  # 鍵值對應子指令名稱
+  commands:
+    reload: "重新載入設定檔與語言檔"
+    tpa: "向玩家發送傳送請求"
+    tpahere: "請求玩家（或使用 * 請求所有人）傳送到你身邊"
+    tpaaccept: "接受傳送請求"
+    tpadeny: "拒絕傳送請求"
+    tpacancel: "取消你發送的請求"
+    graves: "管理現存墓碑：檢視、傳送、延後或摧毀"
+    give: "給予自己 Stardrift 物品"
+
+command:
+  syntax: "<red>語法錯誤</red>，請嘗試：<green><syntax>"
+  unknown: "<red>未知</red>的操作：<white><action></white>。輸入 <green>/<label></green> 查看說明。"
+  error: "<red>執行此指令時發生錯誤。"
+  no-permission: "<red>你沒有權限執行此操作。"
+  players-only: "<red>只有玩家可以使用此指令。"
+  player-not-found: "<red>找不到玩家：<white><player>"
+  reload:
+    success: "<green>已重新載入</green>（語言：<locale>）"
+  give:
+    success: "已給予你 <white><amount>x</white> <item>。"
+    unknown: "<red>未知的物品：<white><id></white>。"
+    invalid-amount: "<red>數量必須是 1 到 <max> 之間的數字。"
+
+teleport:
+  warmup: "請保持靜止 <white><seconds>秒</white> 以完成傳送。"
+  countdown: "<white><seconds>秒</white> 後傳送"
+  restarted: "<yellow>你移動了，重新計時：<white><seconds>秒</white>"
+  success: "<green>已傳送。"
+  moved: "<red>傳送已取消，你移動得太遠了。"
+  unavailable: "<red>傳送已取消。"
+  replaced: "<yellow>你先前的傳送已被取消。"
+
+tpa:
+  # <from> 是將被傳送的玩家
+  route: "<from> → <to>"
+  sent: "已發送請求：<route>（<seconds>秒後過期）"
+  sent-all: "已向 <white><count></white> 名玩家發送傳送至你身邊的請求（<seconds>秒後過期）"
+  nobody: "<red>沒有可發送請求的對象。"
+  request: "<player> 請求傳送：<route>"
+  request-buttons: "<accept> <dark_gray>|</dark_gray> <deny>"
+  button:
+    accept: "<green><bold>[接受]"
+    accept-hover: "<green>點擊接受"
+    deny: "<red><bold>[拒絕]"
+    deny-hover: "<red>點擊拒絕"
+  accepted: "<green>已接受請求：</green> <route>"
+  denied: "<red>已拒絕請求：</red> <route>"
+  # "sent" 給發送請求者看，"incoming" 給收到請求者看
+  expired:
+    sent: "你發送給 <player> 的請求已過期：<route>"
+    incoming: "來自 <player> 的請求已過期：<route>"
+  cancelled:
+    sent: "你發送給 <player> 的傳送請求已<red>取消</red>：<route>"
+    incoming: "<player> 發送給你的傳送請求已<red>取消</red>：<route>"
+  self: "<red>你不能向自己發送請求。"
+  already-pending: "<red>你已有一個發送給 <player> 的待處理請求。"
+  cooldown: "<red>請等待 <white><seconds>秒</white> 後再發送其他請求。"
+  no-request: "<red>你沒有來自 <player> 的待處理請求。"
+  no-longer-valid: "<red>該請求已失效。"
+  withdrawn:
+    sent: "你已取消發送給 <player> 的請求：<route>"
+    incoming: "<player> 已取消發送給你的請求：<route>"
+  no-outgoing: "<red>你沒有發送給 <player> 的待處理請求。"
+  left:
+    sent: "你發送給 <player> 的請求已取消，對方已離開伺服器。"
+    incoming: "<player> 發送給你的請求已取消，對方已離開伺服器。"
