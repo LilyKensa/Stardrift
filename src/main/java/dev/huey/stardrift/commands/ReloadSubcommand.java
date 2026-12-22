@@ -26,6 +26,7 @@ public class ReloadSubcommand extends Subcommand {
     Stardrift.configManager.reload();
     Stardrift.translationsManager.reload();
     Stardrift.waystoneManager.registerRecipes();
+    Stardrift.warpScrollManager.registerRecipe();
     sender.sendMessage(Trans.$(Prefix.system, "command.reload.success",
       Placeholder.unparsed("locale", Stardrift.configManager.getLocale())));
   }

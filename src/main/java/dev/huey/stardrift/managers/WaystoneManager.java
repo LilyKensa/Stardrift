@@ -19,6 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import java.util.logging.Level;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -468,6 +469,16 @@ public class WaystoneManager {
   }
 
   public void teleport(Player pl, Waystone waystone) {
+    teleport(pl, waystone, () -> true, () -> {});
+  }
+
+  /**
+   * @param allowed checked throughout the warmup; the teleport is cancelled once it is false
+   * @param onSuccess runs after the player has arrived
+   */
+  public void teleport(
+    Player pl, Waystone waystone, BooleanSupplier allowed, Runnable onSuccess
+  ) {
     long cooldown = Stardrift.cooldownManager.remainingSeconds(pl.getUniqueId(), cooldownKey);
     if (cooldown > 0) {
       Effects.deny(pl);
@@ -482,12 +493,14 @@ public class WaystoneManager {
       return;
     }
     world.getChunkAtAsync(waystone.x >> 4, waystone.z >> 4)
-      .thenAcceptAsync(chunk -> depart(pl, waystone, world),
+      .thenAcceptAsync(chunk -> depart(pl, waystone, world, allowed, onSuccess),
         Stardrift.inst.getServer().getScheduler().getMainThreadExecutor(Stardrift.inst));
   }
 
   // Runs once the destination chunk is loaded, so its blocks can be inspected.
-  private void depart(Player pl, Waystone waystone, World world) {
+  private void depart(
+    Player pl, Waystone waystone, World world, BooleanSupplier allowed, Runnable onSuccess
+  ) {
     if (!pl.isOnline()) {
       return;
     }
@@ -510,12 +523,13 @@ public class WaystoneManager {
     Stardrift.teleportManager.start(
       pl,
       Prefix.waystone,
-      () -> exists(waystone) ? spot : null,
+      () -> exists(waystone) && allowed.getAsBoolean() ? spot : null,
       Stardrift.configManager.getWaystoneWarmup(),
       result -> {
         if (result == TeleportManager.Result.success) {
           Stardrift.cooldownManager.start(
             pl.getUniqueId(), cooldownKey, Stardrift.configManager.getWaystoneCooldown());
+          onSuccess.run();
         }
       });
   }

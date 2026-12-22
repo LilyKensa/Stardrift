@@ -50,7 +50,7 @@ public class WaystoneMenuManager {
       null,
       createGroupButton(pl, waystone),
       Players.isAdmin(pl) ? reorderGroupsButton(pl, waystone) : null,
-      infoIcon(waystone),
+      null, // infoIcon(waystone),
       editable ? visibilityButton(pl, waystone) : null,
       editable ? protectionButton(pl, waystone) : null,
       editable ? renameButton(pl, waystone) : null,
@@ -79,19 +79,66 @@ public class WaystoneMenuManager {
       Stardrift.menuManager.backButton(back),
       Players.isAdmin(pl) ? reorderWaystonesButton(pl, origin, groupId) : null,
       null,
+      null,
       editable ? renameGroupButton(pl, origin, group) : null,
       editable ? groupIconButton(pl, origin, group) : null,
       editable ? deleteGroupButton(pl, origin, group) : null);
   }
 
+  /** The warp scroll menu: like a waystone's, but with no waystone of its own and no options. */
+  public void openScroll(Player pl) {
+    if (!Stardrift.warpScrollManager.has(pl)) {
+      return;
+    }
+    WaystoneManager manager = Stardrift.waystoneManager;
+    List<Item> content = new ArrayList<>();
+    for (Group group : manager.sortedGroups()) {
+      content.add(groupButton(pl, group, id -> openScrollGroup(pl, id)));
+    }
+    if (!manager.visibleIn(pl, null).isEmpty() || manager.groups.isEmpty()) {
+      content.add(groupButton(pl, null, id -> openScrollGroup(pl, id)));
+    }
+    Stardrift.menuManager.openList(pl, Trans.$("warp-scroll.menu.title"), content, null);
+  }
+
+  /** The waystones of one group; clicking one teleports there, using up the scroll. */
+  public void openScrollGroup(Player pl, UUID groupId) {
+    Group group = Stardrift.waystoneManager.groups.get(groupId);
+    if (groupId != null && group == null) {
+      openScroll(pl);
+      return;
+    }
+
+    List<Item> content = new ArrayList<>();
+    for (Waystone waystone : Stardrift.waystoneManager.visibleIn(pl, groupId)) {
+      content.add(scrollDestinationButton(pl, waystone));
+    }
+    Runnable back = () -> openScroll(pl);
+    Stardrift.menuManager.openList(
+      pl, groupName(group), content, back, Stardrift.menuManager.backButton(back));
+  }
+
+  private Item scrollDestinationButton(Player pl, Waystone destination) {
+    return Stardrift.menuManager.button(destinationIcon(destination, false), click -> {
+      Stardrift.menuManager.close(pl);
+      // It may have been hidden since the menu was opened.
+      if (Stardrift.waystoneManager.isVisible(pl, destination)) {
+        Stardrift.warpScrollManager.use(pl, destination);
+      }
+    });
+  }
+
   private Item groupButton(Player pl, Waystone origin, Group group) {
+    return groupButton(pl, group, id -> openGroup(pl, origin, id));
+  }
+
+  private Item groupButton(Player pl, Group group, Consumer<UUID> onOpen) {
     UUID id = group == null ? null : group.id;
     List<Component> lore = List.of(
       Trans.$("waystone.menu.group.count", Placeholder.unparsed(
         "count", String.valueOf(Stardrift.waystoneManager.visibleIn(pl, id).size()))),
       Trans.$("waystone.menu.group.open"));
-    return Stardrift.menuManager.button(
-      groupIcon(group, lore), click -> openGroup(pl, origin, id));
+    return Stardrift.menuManager.button(groupIcon(group, lore), click -> onOpen.accept(id));
   }
 
   private Item createGroupButton(Player pl, Waystone origin) {
@@ -333,12 +380,7 @@ public class WaystoneMenuManager {
 
   private Item destinationButton(Player pl, Waystone origin, Waystone destination) {
     boolean here = destination == origin;
-    List<Component> lore = new ArrayList<>(details(destination));
-    lore.add(Trans.$(here ? "waystone.menu.here" : "waystone.menu.teleport"));
-
-    ItemBuilder icon = Stardrift.menuManager.icon(
-      destination.icon, waystoneName(destination), lore);
-    return Stardrift.menuManager.button(icon.setGlint(here), click -> {
+    return Stardrift.menuManager.button(destinationIcon(destination, here), click -> {
       if (here) {
         return;
       }
@@ -348,6 +390,13 @@ public class WaystoneMenuManager {
         Stardrift.waystoneManager.teleport(pl, destination);
       }
     });
+  }
+
+  private ItemBuilder destinationIcon(Waystone destination, boolean here) {
+    List<Component> lore = new ArrayList<>(details(destination));
+    lore.add(Trans.$(here ? "waystone.menu.here" : "waystone.menu.teleport"));
+    return Stardrift.menuManager.icon(destination.icon, waystoneName(destination), lore)
+      .setGlint(here);
   }
 
   private Item infoIcon(Waystone waystone) {

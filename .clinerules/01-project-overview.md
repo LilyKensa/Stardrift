@@ -8,7 +8,7 @@ Stardrift is a PaperMC 26.2+ plugin (package `dev.huey.stardrift`) that will eve
 - Graves
 - similar features
 
-**Current scope: core skeleton, TPA, and Waystones (including menus and teleporting).** Do not implement Warp Scrolls or Graves until asked.
+**Current scope: core skeleton, TPA, Waystones (including menus and teleporting) and Warp Scrolls.** Do not implement Graves until asked.
 
 Follow D.R.Y.: put code that other features might reuse in managers or utils.
 
@@ -24,11 +24,11 @@ Follow D.R.Y.: put code that other features might reuse in managers or utils.
 ```
 src/main/java/dev/huey/stardrift/
   Stardrift.java        main class: `inst` + static manager fields
-  managers/             heavy logic, long names, instances (Config, Translations, Events, Commands, Cooldown, Teleport, Tpa, Waystone, Menu, WaystoneMenu)
+  managers/             heavy logic, long names, instances (Config, Translations, Events, Commands, Cooldown, Teleport, Tpa, Waystone, WarpScroll, Menu, WaystoneMenu)
   utils/                thin static wrappers, short names (Trans, Players, Effects)
   bases/                abstract base classes (Subcommand, TargetSubcommand)
   commands/             concrete subcommands (Reload, Tpa, Tpahere, Tpaaccept, Tpadeny, Tpacancel)
-  listeners/            Bukkit listeners (PlayerListener, WaystoneListener), registered by EventsManager
+  listeners/            Bukkit listeners (PlayerListener, WaystoneListener, WarpScrollListener), registered by EventsManager
 src/main/resources/
   paper-plugin.yml, config.yml, waystone-themes.yml, waystone-display.yml, lang/en-us.yml
 ```

@@ -31,6 +31,10 @@ public final class Effects {
     at(base, Sound.BLOCK_GRINDSTONE_USE, 1f, 1.112f);
   }
 
+  public static void scrollOpen(Player pl) {
+    to(pl, Sound.BLOCK_ENCHANTMENT_TABLE_USE, 1f);
+  }
+
   public static void discover(Player pl) {
     to(pl, Sound.BLOCK_BEACON_ACTIVATE, 1f);
   }

@@ -59,7 +59,7 @@ waystone:
     entry: "<yellow><name>"
     dimension: "Dimension: <white><dimension>"
     position: "Position: <white><x>, <y>, <z>"
-    owner: "Owner: <white><owner>"
+    owner: "Owner: <gold><owner>"
     no-owner: "Nobody"
     visibility: "Visibility: <visibility>"
     visibility-change: "<aqua>Click to change"
@@ -86,6 +86,15 @@ waystone:
       rename: "<aqua>Rename this group"
       icon: "<aqua>Change the group icon"
       remove: "<red>Delete this group"
+
+warp-scroll:
+  item-name: "<light_purple>Warp Scroll"
+  lore:
+    use: "Right-click to choose a waystone"
+    consumed: "Used up when you teleport"
+  missing: "<red>You need a warp scroll to do that."
+  menu:
+    title: "<dark_purple>Warp Scroll"
 
 menu:
   previous: "<white>Previous page"
@@ -155,8 +164,8 @@ tpa:
     sent: "Your request to <player> expired: <route>"
     incoming: "Request from <player> expired: <route>"
   cancelled:
-    sent: "<red>Teleport from your request to <player> was cancelled:</red> <route>"
-    incoming: "<red>Teleport from <player>'s request was cancelled:</red> <route>"
+    sent: "Teleport request from you to <player> was <red>cancelled</red>: <route>"
+    incoming: "Teleport request from <player> was <red>cancelled</red>: <route>"
   self: "<red>You cannot send a request to yourself."
   already-pending: "<red>You already have a pending request to <player>."
   cooldown: "<red>Wait <white><seconds>s</white> before sending another request."

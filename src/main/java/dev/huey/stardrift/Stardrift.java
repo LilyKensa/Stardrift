@@ -8,6 +8,7 @@ import dev.huey.stardrift.managers.MenuManager;
 import dev.huey.stardrift.managers.TeleportManager;
 import dev.huey.stardrift.managers.TpaManager;
 import dev.huey.stardrift.managers.TranslationsManager;
+import dev.huey.stardrift.managers.WarpScrollManager;
 import dev.huey.stardrift.managers.WaystoneDisplayManager;
 import dev.huey.stardrift.managers.WaystoneManager;
 import dev.huey.stardrift.managers.WaystoneMenuManager;
@@ -26,6 +27,7 @@ public final class Stardrift extends JavaPlugin {
   public static TpaManager tpaManager;
   public static WaystoneThemeManager waystoneThemeManager;
   public static WaystoneManager waystoneManager;
+  public static WarpScrollManager warpScrollManager;
   public static WaystoneDisplayManager waystoneDisplayManager;
   public static MenuManager menuManager;
   public static WaystoneMenuManager waystoneMenuManager;
@@ -45,6 +47,7 @@ public final class Stardrift extends JavaPlugin {
     // Themes come first, as waystones are loaded by theme id.
     waystoneThemeManager = new WaystoneThemeManager();
     waystoneManager = new WaystoneManager();
+    warpScrollManager = new WarpScrollManager();
     waystoneDisplayManager = new WaystoneDisplayManager();
     waystoneDisplayManager.showAll();
     InvUI.getInstance().setPlugin(this);
@@ -67,6 +70,7 @@ public final class Stardrift extends JavaPlugin {
       waystoneDisplayManager.hideAll();
     }
     waystoneDisplayManager = null;
+    warpScrollManager = null;
     waystoneManager = null;
     waystoneThemeManager = null;
     tpaManager = null;

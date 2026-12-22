@@ -66,6 +66,12 @@ Holds `public static Stardrift inst` and the static manager instances. `onEnable
 - The list icon is the block under the waystone at placement time.
 - Teleports go through `teleport(pl, waystone)`; settings are under `waystone:` in `config.yml`.
 
+## Warp Scrolls (`WarpScrollManager` + `listeners/WarpScrollListener`)
+- A `FLOW_BANNER_PATTERN` with a glint, stacking to 16, marked by `warp_scroll` in the PDC. Create it with `createItem()`; the shapeless recipe is paper + ender pearl.
+- Right-clicking one (air, or a block that isn't interactable or a waystone, unless sneaking) opens `WaystoneMenuManager.openScroll`: group > waystone, with no waystone of its own and no edit options.
+- `use(pl, waystone)` goes through `WaystoneManager.teleport(pl, waystone, allowed, onSuccess)`. The teleport is cancelled if the player no longer holds a scroll, and one scroll (the held one first) is used up on arrival. A cancelled teleport costs nothing.
+- It shares the waystone cooldown, warmup and messages (`Prefix.waystone`).
+
 ## Menus (`MenuManager`, `WaystoneMenuManager`)
 - InvUI 2.3.2 (the line for Paper 26.2), downloaded at runtime by `StardriftLoader`. Keep its version in step with `build.gradle.kts`.
 - Build menus from `MenuManager` (`icon`, `button`, `backButton`, `openList`, `openReorder`, `prompt`, `confirm`, `pickItem`, `close`). It opens windows a tick later.
