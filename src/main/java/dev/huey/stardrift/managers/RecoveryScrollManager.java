@@ -7,6 +7,7 @@ import dev.huey.stardrift.managers.GraveManager.Grave;
 import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.utils.Effects;
 import dev.huey.stardrift.utils.Trans;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ShapelessRecipe;
@@ -15,13 +16,18 @@ import org.bukkit.inventory.ShapelessRecipe;
 public class RecoveryScrollManager extends ScrollManager {
 
   public RecoveryScrollManager() {
-    super("recovery-scroll", Material.SKULL_BANNER_PATTERN, true);
+    super("recovery-scroll", Material.SKULL_BANNER_PATTERN);
     registerRecipe();
   }
 
   @Override
   public boolean isEnabled() {
-    return Stardrift.configManager.isEnabled(Feature.grave);
+    return Stardrift.configManager.isEnabled(Feature.recoveryScroll);
+  }
+
+  @Override
+  public Component ingredientName() {
+    return Component.translatable(Material.RECOVERY_COMPASS);
   }
 
   @Override

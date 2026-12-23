@@ -3,13 +3,17 @@ package dev.huey.stardrift.managers;
 import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.bases.ScrollManager;
 import dev.huey.stardrift.managers.WaystoneThemeManager.Theme;
+import dev.huey.stardrift.utils.Items;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
-/** Hands out the plugin's items by id, for admins. The ids are the scroll ids and {@code waystone-<theme>}. */
+/**
+ * Hands out the plugin's items by id, for admins.
+ * The ids are {@code rift-paper}, the scroll ids and {@code waystone-<theme>}.
+ */
 public class GiveManager {
 
   public static final int maxAmount = 2304;
@@ -17,7 +21,8 @@ public class GiveManager {
 
   public List<String> ids() {
     List<String> ids = new ArrayList<>();
-    for (ScrollManager scroll : scrolls()) {
+    ids.add(RiftPaperManager.id);
+    for (ScrollManager scroll : Items.scrolls()) {
       ids.add(scroll.id);
     }
     for (Theme theme : Stardrift.waystoneThemeManager.all()) {
@@ -28,7 +33,10 @@ public class GiveManager {
 
   /** One of the item, or null when the id is unknown. */
   public ItemStack create(String id) {
-    for (ScrollManager scroll : scrolls()) {
+    if (id.equals(RiftPaperManager.id)) {
+      return Stardrift.riftPaperManager.createItem();
+    }
+    for (ScrollManager scroll : Items.scrolls()) {
       if (scroll.id.equals(id)) {
         return scroll.createItem();
       }
@@ -52,13 +60,5 @@ public class GiveManager {
         pl.getWorld().dropItem(pl.getLocation(), rest);
       }
     }
-  }
-
-  private List<ScrollManager> scrolls() {
-    return List.of(
-      Stardrift.warpScrollManager,
-      Stardrift.recoveryScrollManager,
-      Stardrift.rewindScrollManager,
-      Stardrift.spawnScrollManager);
   }
 }

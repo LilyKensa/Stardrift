@@ -31,7 +31,7 @@ waystone:
   protected: "<red>此傳送碑已受保護，只有擁有者才能破壞。"
   discovered: "已發現 <yellow><name></yellow>。"
   gone: "<red>該傳送碑已不存在。"
-  obstructed: "<red>該傳送碑附近沒有安全的傳送落點。"
+  obstructed: "<red>該傳送碑旁沒有足夠的空間。"
   cooldown: "<red>請等待 <white><seconds>秒</white> 後再使用傳送碑。"
   name: "<yellow><name>"
   default-name: "<yellow>(<x>, <y>, <z>) / <dimension>"
@@ -90,6 +90,13 @@ waystone:
       icon: "<aqua>變更群組圖示"
       remove: "<red>刪除此群組"
 
+rift-paper:
+  item-name: "<white>裂隙紙"
+  any-bed: "<white>任意床"
+  lore:
+    intro: "與下列物品合成即可製作卷軸："
+    recipe: "<white><item></white> → <scroll>"
+
 warp-scroll:
   item-name: "<light_purple>傳送卷軸"
   lore:
@@ -128,7 +135,7 @@ spawn-scroll:
 grave:
   # 墓碑上方的文字
   display:
-    name: "<red>☠ <player>"
+    name: "<red>☠ <player> ☠"
     count: "物品：<white><items></white> | 經驗：<white><xp>"
   expiry:
     left: "<white><time></white> 後過期"

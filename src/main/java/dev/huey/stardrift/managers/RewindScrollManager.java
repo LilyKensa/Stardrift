@@ -6,6 +6,7 @@ import dev.huey.stardrift.managers.ConfigManager.Feature;
 import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.utils.Effects;
 import dev.huey.stardrift.utils.Trans;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -15,13 +16,18 @@ import org.bukkit.inventory.ShapelessRecipe;
 public class RewindScrollManager extends ScrollManager {
 
   public RewindScrollManager() {
-    super("rewind-scroll", Material.BORDURE_INDENTED_BANNER_PATTERN, true);
+    super("rewind-scroll", Material.BORDURE_INDENTED_BANNER_PATTERN);
     registerRecipe();
   }
 
   @Override
   public boolean isEnabled() {
     return Stardrift.configManager.isEnabled(Feature.rewindScroll);
+  }
+
+  @Override
+  public Component ingredientName() {
+    return Component.translatable(Material.CLOCK);
   }
 
   @Override

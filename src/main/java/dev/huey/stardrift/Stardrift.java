@@ -13,6 +13,7 @@ import dev.huey.stardrift.managers.MenuManager;
 import dev.huey.stardrift.managers.PositionManager;
 import dev.huey.stardrift.managers.RecoveryScrollManager;
 import dev.huey.stardrift.managers.RewindScrollManager;
+import dev.huey.stardrift.managers.RiftPaperManager;
 import dev.huey.stardrift.managers.SpawnScrollManager;
 import dev.huey.stardrift.managers.TeleportManager;
 import dev.huey.stardrift.managers.TpaManager;
@@ -37,6 +38,7 @@ public final class Stardrift extends JavaPlugin {
   public static TpaManager tpaManager;
   public static WaystoneThemeManager waystoneThemeManager;
   public static WaystoneManager waystoneManager;
+  public static RiftPaperManager riftPaperManager;
   public static WarpScrollManager warpScrollManager;
   public static RecoveryScrollManager recoveryScrollManager;
   public static RewindScrollManager rewindScrollManager;
@@ -68,10 +70,11 @@ public final class Stardrift extends JavaPlugin {
     waystoneThemeManager = new WaystoneThemeManager();
     waystoneManager = new WaystoneManager();
     warpScrollManager = new WarpScrollManager();
-    // These scrolls are crafted from a warp scroll.
     recoveryScrollManager = new RecoveryScrollManager();
     rewindScrollManager = new RewindScrollManager();
     spawnScrollManager = new SpawnScrollManager();
+    // After the scrolls: its recipe and tooltip depend on which of them are enabled.
+    riftPaperManager = new RiftPaperManager();
     giveManager = new GiveManager();
     waystoneDisplayManager = new WaystoneDisplayManager();
     waystoneDisplayManager.showAll();
@@ -115,6 +118,7 @@ public final class Stardrift extends JavaPlugin {
     }
     waystoneDisplayManager = null;
     giveManager = null;
+    riftPaperManager = null;
     spawnScrollManager = null;
     rewindScrollManager = null;
     recoveryScrollManager = null;

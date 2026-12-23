@@ -276,8 +276,7 @@ public class WaystoneMenuManager {
         pl,
         Trans.$("waystone.menu.reorder-waystones"),
         () -> Stardrift.waystoneManager.inGroup(groupId),
-        waystone -> Stardrift.menuManager.icon(
-          waystone.icon, waystoneName(waystone), details(waystone)),
+        waystone -> waystoneIcon(waystone, waystoneName(waystone), details(waystone)),
         (moved, target) -> {
           if (Players.isAdmin(pl) && Stardrift.waystoneManager.exists(moved)) {
             Stardrift.waystoneManager.reorder(moved, target);
@@ -395,13 +394,11 @@ public class WaystoneMenuManager {
   private ItemBuilder destinationIcon(Waystone destination, boolean here) {
     List<Component> lore = new ArrayList<>(details(destination));
     lore.add(Trans.$(here ? "waystone.menu.here" : "waystone.menu.teleport"));
-    return Stardrift.menuManager.icon(destination.icon, waystoneName(destination), lore)
-      .setGlint(here);
+    return waystoneIcon(destination, waystoneName(destination), lore).setGlint(here);
   }
 
   private Item infoIcon(Waystone waystone) {
-    return Item.simple(Stardrift.menuManager.icon(
-      waystone.icon, waystoneName(waystone), details(waystone)));
+    return Item.simple(waystoneIcon(waystone, waystoneName(waystone), details(waystone)));
   }
 
   private List<Component> details(Waystone waystone) {
@@ -438,6 +435,10 @@ public class WaystoneMenuManager {
     return group == null
       ? itemIcon(null, Material.BARREL, groupName(null), lore)
       : itemIcon(group.icon, Material.CHEST, groupName(group), lore);
+  }
+
+  private ItemBuilder waystoneIcon(Waystone waystone, Component name, List<Component> lore) {
+    return itemIcon(waystone.icon, waystone.theme.block, name, lore);
   }
 
   /** An icon looking like a copy of the item, or the fallback material when there is none. */

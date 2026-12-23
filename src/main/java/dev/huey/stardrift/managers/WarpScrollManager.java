@@ -7,6 +7,7 @@ import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.managers.WaystoneManager.Waystone;
 import dev.huey.stardrift.utils.Effects;
 import dev.huey.stardrift.utils.Trans;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ShapelessRecipe;
@@ -15,7 +16,7 @@ import org.bukkit.inventory.ShapelessRecipe;
 public class WarpScrollManager extends ScrollManager {
 
   public WarpScrollManager() {
-    super("warp-scroll", Material.FLOW_BANNER_PATTERN, false);
+    super("warp-scroll", Material.FLOW_BANNER_PATTERN);
     registerRecipe();
   }
 
@@ -25,9 +26,13 @@ public class WarpScrollManager extends ScrollManager {
   }
 
   @Override
+  public Component ingredientName() {
+    return Component.translatable(Material.COMPASS);
+  }
+
+  @Override
   protected void addIngredients(ShapelessRecipe recipe) {
-    recipe.addIngredient(Material.PAPER);
-    recipe.addIngredient(Material.ENDER_PEARL);
+    recipe.addIngredient(Material.COMPASS);
   }
 
   /** Teleports to the waystone, using up one scroll on arrival. */

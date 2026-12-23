@@ -13,8 +13,9 @@ public class ConfigManager {
 
   /** The features server owners can switch off. {@code key} is the config section. */
   public enum Feature {
-    none(null), tpa("tpa"), waystone("waystone"), warpScroll("warp-scroll"), grave("grave"),
-    rewindScroll("rewind-scroll"), spawnScroll("spawn-scroll");
+    none(null), tpa("tpa"), waystone("waystone"), grave("grave"),
+    warpScroll("scrolls.warp"), rewindScroll("scrolls.rewind"), spawnScroll("scrolls.spawn"),
+    recoveryScroll("scrolls.recovery");
 
     public final String key;
 
@@ -50,7 +51,8 @@ public class ConfigManager {
     return switch (feature) {
       case none -> true;
       // Scrolls take you to waystones, so they cannot work without them.
-      case warpScroll -> config.getBoolean("warp-scroll.enabled") && isEnabled(Feature.waystone);
+      case warpScroll -> config.getBoolean("scrolls.warp.enabled") && isEnabled(Feature.waystone);
+      case recoveryScroll -> config.getBoolean("scrolls.recovery.enabled") && isEnabled(Feature.grave);
       default -> config.getBoolean(feature.key + ".enabled");
     };
   }
@@ -103,6 +105,11 @@ public class ConfigManager {
     }
   }
 
+  /** Whether a grave's expiry countdown stands still while someone has its menu open. */
+  public boolean isGravePausedWhileOpen() {
+    return config.getBoolean("grave.pause-while-open");
+  }
+
   public boolean isGravePeekAllowed() {
     return config.getBoolean("grave.peek");
   }
@@ -116,31 +123,36 @@ public class ConfigManager {
     return config.getBoolean("grave.safe-placement", true);
   }
 
-  /** Whether graves send their owner to where they last stood safely, rather than to the grave. */
-  public boolean isGraveSafeTeleport() {
-    return config.getBoolean("grave.safe-teleport");
+  /** Whether the recovery scroll sends its holder to where the owner last stood safely, rather than to the grave. */
+  public boolean isRecoverySafeTeleport() {
+    return config.getBoolean("scrolls.recovery.safe-teleport");
   }
 
   /** How many places the rewind scroll remembers. */
   public int getRewindHistory() {
-    return Math.max(1, config.getInt("rewind-scroll.history"));
+    return Math.max(1, config.getInt("scrolls.rewind.history"));
   }
 
-  /** The cooldown of a teleporting scroll, which is configured under the scroll's id. */
+  /** The cooldown of a teleporting scroll, which is configured under {@code scrolls.<name>}. */
   public int getScrollCooldown(String id) {
-    return config.getInt(id + ".cooldown");
+    return config.getInt(scrollPath(id) + ".cooldown");
   }
 
   public TeleportManager.Warmup getScrollWarmup(String id) {
-    return warmup(id + ".warmup", id + ".movement");
+    return warmup(scrollPath(id) + ".warmup", scrollPath(id) + ".movement");
   }
 
   public int getRecoveryCooldown() {
-    return config.getInt("grave.recovery.cooldown");
+    return config.getInt("scrolls.recovery.cooldown");
   }
 
   public TeleportManager.Warmup getRecoveryWarmup() {
-    return warmup("grave.recovery.warmup", "grave.recovery.movement");
+    return warmup("scrolls.recovery.warmup", "scrolls.recovery.movement");
+  }
+
+  /** The config section of a scroll: "rewind-scroll" is configured under scrolls.rewind. */
+  private String scrollPath(String id) {
+    return "scrolls." + id.replace("-scroll", "");
   }
 
   private TeleportManager.Warmup warmup(String secondsKey, String movementKey) {

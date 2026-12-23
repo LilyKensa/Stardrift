@@ -3,9 +3,7 @@ package dev.huey.stardrift.bases;
 import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.managers.ConfigManager.Feature;
 import dev.huey.stardrift.utils.Items;
-import java.util.Arrays;
 import org.bukkit.GameMode;
-import org.bukkit.Keyed;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -13,7 +11,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
-import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
@@ -55,21 +52,5 @@ public abstract class ScrollListener implements Listener {
     ev.setCancelled(true);
     pl.swingHand(ev.getHand());
     activate(pl);
-  }
-
-  // The recipe of a scroll made from a warp scroll takes any flow banner pattern, but only a warp scroll will do.
-  @EventHandler
-  public void onPrepare(PrepareItemCraftEvent ev) {
-    ScrollManager manager = manager();
-    if (!manager.fromWarpScroll
-        || !(ev.getRecipe() instanceof Keyed keyed)
-        || !keyed.getKey().equals(manager.recipeKey)) {
-      return;
-    }
-    boolean hasWarpScroll = Arrays.stream(ev.getInventory().getMatrix())
-      .anyMatch(Stardrift.warpScrollManager::isScroll);
-    if (!hasWarpScroll) {
-      ev.getInventory().setResult(null);
-    }
   }
 }

@@ -1,7 +1,6 @@
 package dev.huey.stardrift.bases;
 
 import dev.huey.stardrift.Stardrift;
-import dev.huey.stardrift.managers.ConfigManager.Feature;
 import dev.huey.stardrift.managers.TeleportManager;
 import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.utils.Effects;
@@ -9,6 +8,7 @@ import dev.huey.stardrift.utils.Items;
 import dev.huey.stardrift.utils.Spots;
 import dev.huey.stardrift.utils.Trans;
 import java.util.List;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -23,7 +23,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 /**
- * A scroll is a banner pattern with a glint that is used up when it works. This holds what every
+ * A scroll is a banner pattern with a glint that is used up when it works. It is crafted from Rift Paper
+ * and one more item. This holds what every
  * scroll shares: the item, the shapeless recipe and, for scrolls that teleport the holder, the
  * cooldown, warmup and arrival.
  */
@@ -34,15 +35,12 @@ public abstract class ScrollManager {
   /** Names the scroll's lang section, config section and cooldown, like "rewind-scroll". */
   public final String id;
   public final Material material;
-  /** Whether the recipe needs a warp scroll. The recipe takes any flow pattern, ScrollListener checks the rest. */
-  public final boolean fromWarpScroll;
   public final NamespacedKey scrollKey;
   public final NamespacedKey recipeKey;
 
-  protected ScrollManager(String id, Material material, boolean fromWarpScroll) {
+  protected ScrollManager(String id, Material material) {
     this.id = id;
     this.material = material;
-    this.fromWarpScroll = fromWarpScroll;
     String name = id.replace('-', '_');
     scrollKey = new NamespacedKey(Stardrift.inst, name);
     recipeKey = new NamespacedKey(Stardrift.inst, name + "_recipe");
@@ -50,20 +48,22 @@ public abstract class ScrollManager {
 
   public abstract boolean isEnabled();
 
-  /** Adds what the recipe takes besides the warp scroll, if it takes one. */
+  /** What the recipe takes besides the Rift Paper, as shown on the Rift Paper. */
+  public abstract Component ingredientName();
+
+  /** Adds what the recipe takes besides the Rift Paper. */
   protected abstract void addIngredients(ShapelessRecipe recipe);
 
   public void registerRecipe() {
     // Also run on reload: replacing the recipe picks up translation changes and the enabled options.
     Bukkit.removeRecipe(recipeKey);
-    if (!isEnabled() || (fromWarpScroll && !Stardrift.configManager.isEnabled(Feature.warpScroll))) {
+    if (!isEnabled()) {
       return;
     }
 
     ShapelessRecipe recipe = new ShapelessRecipe(recipeKey, createItem());
-    if (fromWarpScroll) {
-      recipe.addIngredient(Material.FLOW_BANNER_PATTERN);
-    }
+    // The recipe takes any paper, RiftPaperListener checks that it is Rift Paper.
+    recipe.addIngredient(Material.PAPER);
     addIngredients(recipe);
     Bukkit.addRecipe(recipe);
   }
@@ -138,7 +138,7 @@ public abstract class ScrollManager {
         blocked(pl, onBlocked);
         return;
       }
-      spot.setDirection(pl.getLocation().getDirection());
+      spot.add(0, Spots.landingGap, 0).setDirection(pl.getLocation().getDirection());
       Stardrift.teleportManager.start(
         pl,
         Prefix.scroll,

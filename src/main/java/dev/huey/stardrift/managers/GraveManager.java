@@ -149,6 +149,9 @@ public class GraveManager {
   public final YamlConfiguration data = new YamlConfiguration();
   public final Map<UUID, Grave> graves = new LinkedHashMap<>();
   public BukkitTask task;
+  /** Graves whose countdown is paused by an open menu, so they are saved when it resumes. */
+  public final Set<UUID> paused = new HashSet<>();
+  private long lastTick;
   /** Players who died and got a grave but have not respawned yet. */
   public final Set<UUID> unannounced = new HashSet<>();
 
@@ -159,6 +162,7 @@ public class GraveManager {
   /** Starts the timer that expires graves and keeps their text up to date, twice a second. */
   public void start() {
     stop();
+    lastTick = System.currentTimeMillis();
     task = Stardrift.inst.getServer().getScheduler().runTaskTimer(Stardrift.inst, this::tick, 10L, 10L);
   }
 
@@ -186,15 +190,24 @@ public class GraveManager {
     grave.world = world.getUID();
     // Another world's safe spot is no use: the death spot is the only one this grave has then.
     Location safe = Stardrift.positionManager.lastSafe(pl);
-    if (safe != null && world.equals(safe.getWorld())) {
+    if (safe != null && !world.equals(safe.getWorld())) {
+      safe = null;
+    }
+    Location place = at;
+    if (Stardrift.configManager.isGraveSafePlacement()) {
+      // The death spot is used when it is safe (after a fall that is the bottom of the cliff, not the top).
+      if (Spots.isSafe(at.getBlock())) {
+        safe = at;
+      } else if (safe != null) {
+        place = safe;
+      }
+    }
+    if (safe != null) {
       grave.hasSafe = true;
       grave.safeX = safe.getX();
       grave.safeY = safe.getY();
       grave.safeZ = safe.getZ();
     }
-    Location place = grave.hasSafe && Stardrift.configManager.isGraveSafePlacement()
-      ? new Location(world, grave.safeX, grave.safeY, grave.safeZ)
-      : at;
     grave.x = place.getX();
     grave.y = Math.clamp(place.getY(), world.getMinHeight() + 1, world.getMaxHeight() - 3);
     grave.z = place.getZ();
@@ -451,7 +464,7 @@ public class GraveManager {
       return;
     }
     Location death = new Location(world, grave.x, grave.y, grave.z);
-    boolean useSafe = grave.hasSafe && Stardrift.configManager.isGraveSafeTeleport();
+    boolean useSafe = grave.hasSafe && Stardrift.configManager.isRecoverySafeTeleport();
     Location target = useSafe ? new Location(world, grave.safeX, grave.safeY, grave.safeZ) : death;
     world.getChunkAtAsync(target.getBlockX() >> 4, target.getBlockZ() >> 4).thenAcceptAsync(chunk -> {
       if (!pl.isOnline()) {
@@ -469,7 +482,7 @@ public class GraveManager {
         return;
       }
       Location spot = found;
-      spot.setDirection(pl.getLocation().getDirection());
+      spot.add(0, Spots.landingGap, 0).setDirection(pl.getLocation().getDirection());
       Stardrift.teleportManager.start(
         pl,
         Prefix.grave,
@@ -487,7 +500,19 @@ public class GraveManager {
   // unloaded chunk waits, as dropping items would load the chunk.
   private void tick() {
     long now = System.currentTimeMillis();
+    long elapsed = now - lastTick;
+    lastTick = now;
+    boolean pause = Stardrift.configManager.isGravePausedWhileOpen();
     for (Grave grave : new ArrayList<>(graves.values())) {
+      boolean holding = pause && grave.expires > 0 && Stardrift.menuManager.isOpen(grave.id);
+      if (holding) {
+        // Pushing the expiry back by the time that passed keeps the time left the same. It is saved once
+        // the menu closes, to avoid writing the file twice a second.
+        grave.expires += elapsed;
+        paused.add(grave.id);
+      } else if (paused.remove(grave.id)) {
+        store(grave);
+      }
       if (grave.isExpired(now) && isLoaded(grave)) {
         expire(grave);
       } else {

@@ -74,6 +74,20 @@ public class MenuManager {
     anchors.put(pl.getUniqueId(), new Anchor(subject, location, distance, new boolean[1]));
   }
 
+  /** True when some player is watching the subject and currently has a menu open. */
+  public boolean isOpen(Object subject) {
+    for (Map.Entry<UUID, Anchor> entry : anchors.entrySet()) {
+      if (!entry.getValue().subject.equals(subject)) {
+        continue;
+      }
+      Player pl = Stardrift.inst.getServer().getPlayer(entry.getKey());
+      if (pl != null && pl.getOpenInventory().getTopInventory().getType() != InventoryType.CRAFTING) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /** Closes the menus of every player watching the subject, which no longer exists. */
   public void closeFor(Object subject) {
     anchors.entrySet().removeIf(entry -> {

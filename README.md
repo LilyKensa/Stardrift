@@ -46,14 +46,15 @@ InvUI (used for the menus) is downloaded automatically the first time the server
 
 ### Scrolls
 
-All scroll recipes are shapeless (the ingredients can go anywhere in the crafting grid). Scrolls have a warmup and a cooldown, and are used up on arrival. A cancelled teleport costs nothing.
+Every scroll is crafted from **Rift Paper** (Paper + Ender Pearl) plus one more item. Recipes are shapeless (the ingredients can go anywhere in the crafting grid), and the Rift Paper tooltip lists what makes which scroll. Scrolls have a warmup and a cooldown, and are used up on arrival. A cancelled teleport costs nothing.
 
 | Scroll | Recipe | Effect |
 | --- | --- | --- |
-| **Warp Scroll** | Paper + Ender Pearl | Opens a menu of waystones and teleports you to the one you pick |
-| **Rewind Scroll** | Warp Scroll + Clock | Takes you back to the last place you teleported from, then the one before it, and so on |
-| **Spawn Scroll** | Warp Scroll + any Bed | Teleports you to your respawn point, or the world spawn |
-| **Recovery Scroll** | Warp Scroll + Recovery Compass | Teleports you to your latest grave |
+| **Rift Paper** | Paper + Ender Pearl | Does nothing by itself, but is the base of every scroll |
+| **Warp Scroll** | Rift Paper + Compass | Opens a menu of waystones and teleports you to the one you pick |
+| **Rewind Scroll** | Rift Paper + Clock | Takes you back to the last place you teleported from, then the one before it, and so on |
+| **Spawn Scroll** | Rift Paper + any Bed | Teleports you to your respawn point, or the world spawn |
+| **Recovery Scroll** | Rift Paper + Recovery Compass | Teleports you to your latest grave |
 
 ### Graves
 
@@ -62,7 +63,7 @@ All scroll recipes are shapeless (the ingredients can go anywhere in the craftin
 - Right-click it to open a menu laid out like your inventory. Take single stacks, **Take All**, or just the experience.
 - **Sneak + right-click** takes everything at once (can be turned off).
 - Items go back to the slot they came from when possible.
-- The grave timer starts when you **respawn**, so being away from the keyboard on the death screen doesn't cost you your stuff. When it runs out, the contents drop at the grave.
+- The grave timer starts when you **respawn**, so being away from the keyboard on the death screen doesn't cost you your stuff. When it runs out, the contents drop at the grave. The timer pauses while anyone has the grave's menu open (can be turned off).
 - Other players can look into your grave, but not take anything from it (can be turned off).
 - A new grave is placed at the last safe spot you stood on instead of in lava or the void (can be turned off).
 
@@ -73,7 +74,7 @@ The main command is `/stardrift`, with the alias `/sd`. Running it without argum
 | Command | Permission | Description |
 | --- | --- | --- |
 | `/sd reload` | `stardrift.admin` | Reloads `config.yml` and the language file |
-| `/sd give <id> [amount]` | `stardrift.admin` | Gives plugin items: `warp-scroll`, `rewind-scroll`, `spawn-scroll`, `recovery-scroll` and `waystone-<theme>` |
+| `/sd give <id> [amount]` | `stardrift.admin` | Gives plugin items: `rift-paper`, `warp-scroll`, `rewind-scroll`, `spawn-scroll`, `recovery-scroll` and `waystone-<theme>` |
 | `/graves` (or `/sd graves`) | `stardrift.admin` | Opens the admin menu to view, teleport to, delay or destroy any grave |
 
 The TPA commands above are available to everyone.
@@ -104,8 +105,9 @@ waystone:
   warmup: 3
   menu-distance: 5.0   # the menu closes when you walk further away. 0 turns it off
 
-rewind-scroll:
-  history: 10          # how many places are remembered
+scrolls:
+  rewind:
+    history: 10        # how many places are remembered
 
 grave:
   enabled: true
@@ -116,11 +118,15 @@ grave:
   safe-placement: true
 ```
 
-Every feature (`tpa`, `waystone`, `warp-scroll`, `rewind-scroll`, `spawn-scroll`, `grave`) has its own `enabled` option. Switching a feature off stops new use, but doesn't delete what already exists: placed waystones stay in the world and existing graves can still be opened.
+Every feature (`tpa`, `waystone`, `grave` and the `scrolls` `warp`, `rewind`, `spawn` and `recovery`) has its own `enabled` option. Switching a feature off stops new use, but doesn't delete what already exists: placed waystones stay in the world and existing graves can still be opened.
 
 ### Translations
 
 All messages are in `plugins/Stardrift/lang/<locale>.yml` and use [MiniMessage](https://docs.advntr.dev/minimessage/format.html). Copy the `en-us.yml` to a new name, such as `de-de.yml`, and set `language: de-de` in `config.yml` to add your own language. Missing keys fall back to the bundled English text.
+
+### Migration
+
+
 
 ## Known issues
 

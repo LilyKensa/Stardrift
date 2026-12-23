@@ -42,35 +42,9 @@ waystone:
     restart-distance: 0.2
     cancel-distance: 4.0
 
-warp-scroll:
-  # Set to false to turn warp scrolls off. They are also off while waystones are.
-  enabled: true
-
-# Rewind and spawn scrolls are crafted from a warp scroll, so they need warp scrolls enabled too.
-rewind-scroll:
-  # Set to false to turn rewind scrolls off
-  enabled: true
-  # How many places are remembered. Each teleport by this plugin adds the place you left,
-  # and a scroll takes you back to the latest one. Rewinding itself adds nothing.
-  history: 10
-  cooldown: 10
-  warmup: 3
-  movement:
-    restart-distance: 0.2
-    cancel-distance: 4.0
-
-spawn-scroll:
-  # Set to false to turn spawn scrolls off
-  enabled: true
-  cooldown: 10
-  warmup: 3
-  movement:
-    restart-distance: 0.2
-    cancel-distance: 4.0
-
 grave:
   # Set to false to stop new graves from appearing. Existing graves keep working until they are
-  # emptied or expire. The recovery scroll recipe needs warp scrolls to be enabled as well.
+  # emptied or expire.
   enabled: true
   # How long a grave lasts before its contents pop out, like 30m, 1h30m, 45s or 2d. "never" keeps it.
   expiry: 30m
@@ -80,20 +54,50 @@ grave:
   peek: true
   # Whether sneaking and right-clicking your own grave takes everything at once, without the menu
   allow-fast-pickup: true
-  # Whether a new grave appears where the owner last stood safely (when known) instead of the spot
-  # where they died, which may be in lava or the void
+  # Whether a new grave appears on a safe spot instead of where the owner died, which may be in lava
+  # or the void. The death spot is used when it is safe, otherwise the last spot they stood on safely
   safe-placement: true
-  # Whether the recovery scroll and admin teleports go to that safe spot (when known) instead of
-  # the grave itself. This only matters when safe-placement is false
-  safe-teleport: true
+  # Whether a grave's expiry countdown pauses while any player has its menu open
+  pause-while-open: true
   # The grave menu closes when the player gets further than this from the grave, in blocks.
   # 0 turns it off
   menu-distance: 5.0
 
-  # The recovery scroll: teleports its holder to their latest grave
-  recovery:
+scrolls:
+  # Every scroll is crafted from Rift Paper (paper + ender pearl) and one more item. Rift Paper can be
+  # crafted while any scroll is enabled. Switching a scroll off stops new use, not the ones that exist.
+
+  warp:
+    # The warp scroll opens a menu of waystones. It is also off while waystones are.
+    enabled: true
+
+  rewind:
+    enabled: true
+    # How many places are remembered. Each teleport by this plugin adds the place you left,
+    # and a scroll takes you back to the latest one. Rewinding itself adds nothing.
+    history: 10
     cooldown: 10
     warmup: 3
+    movement:
+      restart-distance: 0.2
+      cancel-distance: 4.0
+
+  spawn:
+    enabled: true
+    cooldown: 10
+    warmup: 3
+    movement:
+      restart-distance: 0.2
+      cancel-distance: 4.0
+
+  recovery:
+    # The recovery scroll teleports its holder to their latest grave. It is also off while graves are.
+    enabled: true
+    cooldown: 10
+    warmup: 3
+    # Whether the recovery scroll and admin teleports go to the grave's safe spot (when known) instead
+    # of the grave itself. This only matters when grave.safe-placement is false
+    safe-teleport: true
     movement:
       restart-distance: 0.2
       cancel-distance: 4.0

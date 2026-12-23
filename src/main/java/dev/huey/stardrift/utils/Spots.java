@@ -17,6 +17,9 @@ public final class Spots {
   // Nearest first
   private static final int[] heights = {0, -1, 1, -2, 2, -3, 3};
 
+  /** Blocks above the ground that a teleported player arrives at, so they land instead of appearing on it. */
+  public static final double landingGap = 0.25;
+
   private Spots() {}
 
   /** Whether a player could stand in this block without being hurt or stuck. */

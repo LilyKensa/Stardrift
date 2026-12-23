@@ -31,6 +31,7 @@ public class ReloadSubcommand extends Subcommand {
     Stardrift.recoveryScrollManager.registerRecipe();
     Stardrift.rewindScrollManager.registerRecipe();
     Stardrift.spawnScrollManager.registerRecipe();
+    Stardrift.riftPaperManager.registerRecipe();
     Recipes.unlockAll();
     sender.sendMessage(Trans.$(Prefix.system, "command.reload.success",
       Placeholder.unparsed("locale", Stardrift.configManager.getLocale())));

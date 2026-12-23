@@ -4,11 +4,11 @@ Stardrift is a PaperMC 26.2+ plugin (package `dev.huey.stardrift`) that will eve
 
 - TPA (teleport requests)
 - Waystones
-- Warp Scrolls (items with durability that teleport to waystones)
+- Scrolls (consumable items crafted from Rift Paper that teleport to waystones, graves and more)
 - Graves
 - similar features
 
-**Current scope: core skeleton, TPA, Waystones (including menus and teleporting), Warp Scrolls, Graves (with the Recovery Scroll) and the Rewind and Spawn Scrolls.** Each of TPA, waystones, the four scroll kinds (recovery follows graves) and graves has an `enabled` option in `config.yml`.
+**Current scope: core skeleton, TPA, Waystones (including menus and teleporting), Rift Paper and the Warp, Rewind, Spawn and Recovery Scrolls, and Graves.** Each of TPA, waystones, the four scroll kinds (recovery also needs graves) and graves has an `enabled` option in `config.yml`.
 
 Follow D.R.Y.: put code that other features might reuse in managers or utils.
 
@@ -24,11 +24,11 @@ Follow D.R.Y.: put code that other features might reuse in managers or utils.
 ```
 src/main/java/dev/huey/stardrift/
   Stardrift.java        main class: `inst` + static manager fields
-  managers/             heavy logic, long names, instances (Config, Translations, Events, Commands, Cooldown, Teleport, Tpa, Waystone, Position, WarpScroll, RecoveryScroll, RewindScroll, SpawnScroll, Give, Grave, GraveDisplay, Menu, WaystoneMenu, GraveMenu, GraveAdminMenu)
+  managers/             heavy logic, long names, instances (Config, Translations, Events, Commands, Cooldown, Teleport, Tpa, Waystone, Position, WarpScroll, RecoveryScroll, RewindScroll, SpawnScroll, RiftPaper, Give, Grave, GraveDisplay, Menu, WaystoneMenu, GraveMenu, GraveAdminMenu)
   utils/                thin static helpers, short names (Trans, Players, Effects, Heads, Items, Spots, Worlds, Durations, Xp, Recipes)
   bases/                abstract base classes (Subcommand, TargetSubcommand, ScrollManager, ScrollListener)
   commands/             concrete subcommands (Reload, Graves, Give, Tpa, Tpahere, Tpaaccept, Tpadeny, Tpacancel)
-  listeners/            Bukkit listeners (PlayerListener, WaystoneListener, WarpScrollListener, GraveListener, RecoveryScrollListener, RewindScrollListener, SpawnScrollListener), registered by EventsManager
+  listeners/            Bukkit listeners (PlayerListener, WaystoneListener, WarpScrollListener, GraveListener, RecoveryScrollListener, RewindScrollListener, SpawnScrollListener, RiftPaperListener), registered by EventsManager
 src/main/resources/
   paper-plugin.yml, config.yml, waystone-themes.yml, waystone-display.yml, lang/en-us.yml
 ```

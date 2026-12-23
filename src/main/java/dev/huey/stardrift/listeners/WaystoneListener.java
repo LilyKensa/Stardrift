@@ -10,7 +10,11 @@ import java.util.List;
 import org.bukkit.Chunk;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
+import org.bukkit.boss.DragonBattle;
+import org.bukkit.entity.EnderDragon;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
 import org.bukkit.event.Event;
@@ -25,11 +29,13 @@ import org.bukkit.event.block.BlockFromToEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EnderDragonChangePhaseEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.event.world.PortalCreateEvent;
 import org.bukkit.inventory.EquipmentSlot;
 
 public class WaystoneListener implements Listener {
@@ -84,6 +90,29 @@ public class WaystoneListener implements Listener {
     base.getWorld().dropItemNaturally(
       base.getLocation().toCenterLocation(),
       Stardrift.waystoneManager.createItem(waystone));
+  }
+
+  // The End platform is built over whatever stands there when something enters the End. This runs before
+  // the blocks are placed, so waystones are broken properly and give their item back.
+  @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+  public void onPortalCreate(PortalCreateEvent ev) {
+    if (ev.getReason() != PortalCreateEvent.CreateReason.END_PLATFORM) {
+      return;
+    }
+    Stardrift.waystoneManager.breakAwayAt(ev.getBlocks().stream().map(BlockState::getBlock).toList());
+  }
+
+  // The exit portal and its pillar are built over the area when the dragon dies. The game has no event for
+  // that, so this acts when the dragon starts dying, a few seconds earlier.
+  @EventHandler
+  public void onDragonDying(EnderDragonChangePhaseEvent ev) {
+    if (ev.getNewPhase() != EnderDragon.Phase.DYING) {
+      return;
+    }
+    World world = ev.getEntity().getWorld();
+    DragonBattle battle = world.getEnderDragonBattle();
+    Stardrift.waystoneManager.breakAwayNearPodium(
+      world, battle == null ? null : battle.getEndPortalLocation());
   }
 
   // Either click discovers a waystone; a right click also opens its menu.

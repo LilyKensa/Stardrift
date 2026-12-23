@@ -3,6 +3,8 @@ package dev.huey.stardrift.managers;
 import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.bases.ScrollManager;
 import dev.huey.stardrift.managers.ConfigManager.Feature;
+import dev.huey.stardrift.utils.Trans;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -15,13 +17,18 @@ import org.bukkit.inventory.ShapelessRecipe;
 public class SpawnScrollManager extends ScrollManager {
 
   public SpawnScrollManager() {
-    super("spawn-scroll", Material.FLOWER_BANNER_PATTERN, true);
+    super("spawn-scroll", Material.FLOWER_BANNER_PATTERN);
     registerRecipe();
   }
 
   @Override
   public boolean isEnabled() {
     return Stardrift.configManager.isEnabled(Feature.spawnScroll);
+  }
+
+  @Override
+  public Component ingredientName() {
+    return Trans.$("rift-paper.any-bed");
   }
 
   @Override

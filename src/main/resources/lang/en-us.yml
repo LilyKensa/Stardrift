@@ -31,7 +31,7 @@ waystone:
   protected: "<red>This waystone is protected. Only its owner can break it."
   discovered: "Discovered <yellow><name></yellow>."
   gone: "<red>That waystone no longer exists."
-  obstructed: "<red>There is no safe place to arrive at that waystone."
+  obstructed: "<red>There is no free space next to that waystone."
   cooldown: "<red>Wait <white><seconds>s</white> before using a waystone again."
   name: "<yellow><name>"
   default-name: "<yellow>(<x>, <y>, <z>) / <dimension>"
@@ -90,6 +90,13 @@ waystone:
       icon: "<aqua>Change the group icon"
       remove: "<red>Delete this group"
 
+rift-paper:
+  item-name: "<yellow>Rift Paper"
+  any-bed: "<white>Any Bed"
+  lore:
+    intro: "Craft with one of these to make a scroll:"
+    recipe: "<white><item></white> → <scroll>"
+
 warp-scroll:
   item-name: "<light_purple>Warp Scroll"
   lore:
@@ -128,7 +135,7 @@ spawn-scroll:
 grave:
   # The text above a grave
   display:
-    name: "<red>☠ <player>"
+    name: "<red>☠ <player> ☠"
     count: "Items: <white><items></white> | XP: <white><xp>"
   expiry:
     left: "Expires in <white><time>"
@@ -153,7 +160,7 @@ grave:
     destroy-description: "Break the grave and drop what is left in it"
     xp: "Experience: <white><xp>"
     take-xp: "<aqua>Click to take the experience only"
-    view-only: "<yellow>You can only look"
+    view-only: "<yellow>You can only take a peek"
   admin:
     header: "Active graves: <white><count>"
     entry: "| <gold><id></gold> <yellow><owner></yellow> <white><x>, <y>, <z></white> <dimension> - <white><items></white> item(s), <white><xp></white> XP - <expiry> <view> <tp>"

@@ -6,6 +6,7 @@ import dev.huey.stardrift.managers.TranslationsManager.Prefix;
 import dev.huey.stardrift.managers.WaystoneThemeManager.Theme;
 import dev.huey.stardrift.utils.Effects;
 import dev.huey.stardrift.utils.Heads;
+import dev.huey.stardrift.utils.Items;
 import dev.huey.stardrift.utils.Players;
 import dev.huey.stardrift.utils.Saves;
 import dev.huey.stardrift.utils.Spots;
@@ -16,6 +17,8 @@ import io.papermc.paper.datacomponent.item.LodestoneTracker;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -52,6 +55,7 @@ import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.BoundingBox;
+import org.bukkit.util.Vector;
 
 /**
  * A waystone is a barrier (the base) with its theme's block on top. Plain blocks cannot
@@ -98,7 +102,8 @@ public class WaystoneManager {
     public Visibility visibility = Visibility.publicly;
     /** Null means ungrouped. */
     public UUID group;
-    public Material icon;
+    /** What the waystone looks like in menus: the block under it when it was placed, with its data. */
+    public ItemStack icon;
     /** Whether only those who may edit it can break it. */
     public boolean protect;
     /** Position in its group's list, lowest first. */
@@ -158,6 +163,9 @@ public class WaystoneManager {
   public final NamespacedKey protectKey = new NamespacedKey(Stardrift.inst, "waystone_protect");
   public final NamespacedKey compassKey = new NamespacedKey(Stardrift.inst, "waystone_compass");
   public static final long compassInterval = 20;
+  /** Blocks around the dragon fight's exit portal where the game builds over everything. */
+  public static final int podiumRadius = 4;
+  public static final int podiumHeight = 4;
   public final File file = new File(Stardrift.inst.getDataFolder(), "waystones.yml");
   public final YamlConfiguration data = new YamlConfiguration();
 
@@ -289,8 +297,8 @@ public class WaystoneManager {
     waystone.protect = container.getOrDefault(protectKey, PersistentDataType.BOOLEAN, false);
     waystone.order = nextWaystoneOrder();
     // Captured now: later changes to the block below must not change the icon.
-    Material below = base.getRelative(BlockFace.DOWN).getType();
-    waystone.icon = below.isItem() && !below.isAir() ? below : waystone.theme.block;
+    ItemStack below = Items.ofBlock(base.getRelative(BlockFace.DOWN));
+    waystone.icon = below != null ? below : ItemStack.of(waystone.theme.block);
 
     base.setType(Material.BARRIER);
     base.getRelative(BlockFace.UP).setType(waystone.theme.block);
@@ -310,6 +318,50 @@ public class WaystoneManager {
       base.setType(Material.AIR);
     }
     forget(waystone);
+  }
+
+  /** Breaks a waystone that the game is about to overwrite, giving its item back like a player breaking it. */
+  public void breakAway(Waystone waystone) {
+    World world = Bukkit.getWorld(waystone.world);
+    if (world == null) {
+      return;
+    }
+    Block base = world.getBlockAt(waystone.x, waystone.y, waystone.z);
+    ItemStack item = createItem(waystone);
+    remove(waystone, base, null);
+    world.dropItemNaturally(base.getLocation().toCenterLocation(), item);
+  }
+
+  /** Breaks every waystone that has one of the blocks, for the game placing something over them. */
+  public void breakAwayAt(Collection<Block> blocks) {
+    blocks.stream()
+      .map(this::findBase)
+      .filter(Objects::nonNull)
+      .map(this::at)
+      .distinct()
+      .forEach(this::breakAway);
+  }
+
+  /**
+   * Breaks the waystones the exit portal and its pillar will replace, around where the dragon fight puts
+   * them. The area is a little larger than what the game builds. With no known portal, every height
+   * around the middle of the End counts.
+   *
+   * @param portal the exit portal's position, or null
+   */
+  public void breakAwayNearPodium(World world, Location portal) {
+    int centerX = portal == null ? 0 : portal.getBlockX();
+    int centerZ = portal == null ? 0 : portal.getBlockZ();
+    for (Waystone waystone : new ArrayList<>(waystones.values())) {
+      boolean inside = waystone.world.equals(world.getUID())
+        && Math.abs(waystone.x - centerX) <= podiumRadius
+        && Math.abs(waystone.z - centerZ) <= podiumRadius
+        && (portal == null
+          || (waystone.y + 1 >= portal.getBlockY() - 1 && waystone.y <= portal.getBlockY() + podiumHeight));
+      if (inside) {
+        breakAway(waystone);
+      }
+    }
   }
 
   public boolean canEdit(Player pl, Waystone waystone) {
@@ -457,6 +509,11 @@ public class WaystoneManager {
     save();
   }
 
+  private ItemStack materialIcon(String name) {
+    Material material = Material.getMaterial(name);
+    return material == null || !material.isItem() ? null : ItemStack.of(material);
+  }
+
   // Updates the data without saving, for changes that touch many waystones at once.
   private void write(Waystone waystone) {
     String path = "waystones." + waystone.key();
@@ -467,7 +524,7 @@ public class WaystoneManager {
     section.set("name", waystone.name);
     section.set("visibility", waystone.visibility.id);
     section.set("group", waystone.group == null ? null : waystone.group.toString());
-    section.set("icon", waystone.icon.name());
+    section.set("icon", waystone.icon);
     section.set("protect", waystone.protect);
     section.set("order", waystone.order);
     section.set("discovered", waystone.discovered.stream().map(UUID::toString).toList());
@@ -524,7 +581,7 @@ public class WaystoneManager {
       pl.sendMessage(Trans.$(Prefix.waystone, "waystone.gone"));
       return;
     }
-    Location spot = landingSpot(base);
+    Location spot = landingSpot(base, pl.getLocation().getDirection());
     if (spot == null) {
       Effects.deny(pl);
       pl.sendMessage(Trans.$(Prefix.waystone, "waystone.obstructed"));
@@ -544,23 +601,25 @@ public class WaystoneManager {
       });
   }
 
-  /** A safe place next to the waystone, facing it, or on top of it. Null when there is none. */
-  private Location landingSpot(Block base) {
-    int[][] sides = { {0, 1}, {1, 0}, {0, -1}, {-1, 0}, {1, 1}, {1, -1}, {-1, -1}, {-1, 1} };
-    for (int height : new int[] {0, -1, 1}) {
-      for (int[] side : sides) {
-        Block feet = base.getRelative(side[0], height, side[1]);
-        if (Spots.isSafe(feet)) {
-          Location spot = feet.getLocation().add(0.5, 0, 0.5);
-          return spot.setDirection(
-            base.getLocation().add(0.5, 0, 0.5).subtract(spot).toVector().setY(0));
-        }
-      }
-    }
-    Block above = base.getRelative(0, 2, 0);
-    return Spots.isFree(above) && Spots.isFree(above.getRelative(BlockFace.UP))
-      ? above.getLocation().add(0.5, 0, 0.5)
-      : null;
+  /**
+   * The first of the four sides next to the waystone with room for a player, facing the waystone and a
+   * little above the ground so they land gently. Safety is not checked, only that nothing blocks them.
+   * Sides are tried from the one the player will face the same way they did when they left: facing
+   * north, they arrive on the south side, looking north at the waystone. Null when all four are blocked.
+   */
+  private Location landingSpot(Block base, Vector facing) {
+    int[][] sides = { {0, 1}, {1, 0}, {0, -1}, {-1, 0} };
+    return Arrays.stream(sides)
+      .sorted(Comparator.comparingDouble(side -> side[0] * facing.getX() + side[1] * facing.getZ()))
+      .map(side -> base.getRelative(side[0], 0, side[1]))
+      .filter(feet -> feet.isPassable() && feet.getRelative(BlockFace.UP).isPassable())
+      .findFirst()
+      .map(feet -> {
+        Location spot = feet.getLocation().add(0.5, Spots.landingGap, 0.5);
+        Location waystoneCenter = base.getLocation().add(0.5, 0, 0.5);
+        return spot.setDirection(waystoneCenter.subtract(spot).toVector().setY(0));
+      })
+      .orElse(null);
   }
 
   /** Starts the task that makes compasses spin once their waystone is gone. */
@@ -712,7 +771,7 @@ public class WaystoneManager {
       waystone.y = Integer.parseInt(position[2]);
       waystone.z = Integer.parseInt(position[3]);
       waystone.theme = theme;
-      waystone.icon = theme.block;
+      waystone.icon = ItemStack.of(theme.block);
       // Waystones saved before ordering existed keep the order they have in the file.
       waystone.order = entry == null
         ? waystones.size()
@@ -723,8 +782,11 @@ public class WaystoneManager {
         waystone.name = entry.getString("name");
         waystone.visibility = Visibility.byId(entry.getString("visibility"));
         waystone.group = parseId(entry.getString("group"));
-        Material icon = Material.getMaterial(entry.getString("icon", ""));
-        waystone.icon = icon != null ? icon : theme.block;
+        // Older saves hold only the material name.
+        ItemStack icon = entry.isItemStack("icon")
+          ? entry.getItemStack("icon")
+          : materialIcon(entry.getString("icon", ""));
+        waystone.icon = icon != null ? icon : ItemStack.of(theme.block);
         entry.getStringList("discovered").forEach(id -> waystone.discovered.add(UUID.fromString(id)));
       }
       waystones.put(key, waystone);
