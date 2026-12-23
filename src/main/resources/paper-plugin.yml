@@ -12,3 +12,11 @@ permissions:
   stardrift.admin:
     description: Administrative access to all Stardrift features
     default: op
+
+dependencies:
+  server:
+    # Only needed by /stardrift migrate, which reads the NBT of other plugins' data.
+    NBTAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true

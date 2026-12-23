@@ -4,7 +4,7 @@
 prefix:
   system: "[<white>☆</white><gold>Star</gold><yellow>drift</yellow>] "
   tpa: "[<yellow>☆TPA</yellow>] "
-  waystone: "[<green>☆Waystone</green>] "
+  waystone: "[<gold>☆Waystone</gold>] "
   grave: "[<light_purple>☆Grave</light_purple>] "
   scroll: "[<aqua>☆Scroll</aqua>] "
 
@@ -89,6 +89,30 @@ waystone:
       rename: "<aqua>Rename this group"
       icon: "<aqua>Change the group icon"
       remove: "<red>Delete this group"
+
+migrate:
+  target:
+    kawamoods-waystones: "<white>Kawamood's Waystones"
+  unknown: "<red>Unknown migration target: <white><target></white>. Available: <white><targets></white>"
+  nothing: "<red>There is nothing to migrate from <white><source></white>."
+  found: "Found <white><count></white> waystone(s) from <white><source></white>."
+  warning:
+    kawamoods-waystones: "<yellow>Their blocks will be replaced with Stardrift waystones, and the data pack's display entities removed. The data pack's storage will be wiped."
+    undo: "<red><bold>This cannot be undone."
+    backup: "<red>Back up your world first if you may need the old data. I don't guarantee you can keep using the data pack after the migration."
+  confirm: "<confirm>"
+  button:
+    confirm: "<green><bold>[Confirm Migration]"
+    confirm-hover: "<green>Click to start migrating"
+  busy: "<red>A migration is already running."
+  done: "<green>Migrated</green> <white><migrated></white> waystones from <white><source></white>."
+  done-already: "<white><count></white> were already in Stardrift."
+  done-skipped: "<red><count> could not be migrated</red> (unknown world or position out of range), so the old storage was kept. Fix them and run the migration again."
+  error:
+    save: "<red>Could not save the world, so the data pack's latest data may not be on disk. Try again."
+    no-nbt-api: "<red>Reading the data pack needs the NBTAPI plugin. Install it and restart the server."
+    no-file: "<red>Could not find the data pack's storage file under <white><path></white>."
+    read: "<red>Could not read the data pack's storage: <white><reason></white>"
 
 rift-paper:
   item-name: "<yellow>Rift Paper"
@@ -232,6 +256,7 @@ help:
     tpacancel: "Cancel a request you sent"
     graves: "Manage active graves: view, teleport, delay or destroy them"
     give: "Give yourself a Stardrift item"
+    migrate: "Bring over waystones from another plugin or data pack"
 
 command:
   syntax: "<red>Incorrect</red> syntax, try: <green><syntax>"

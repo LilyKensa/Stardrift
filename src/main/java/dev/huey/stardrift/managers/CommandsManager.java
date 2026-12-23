@@ -8,6 +8,7 @@ import dev.huey.stardrift.Stardrift;
 import dev.huey.stardrift.bases.Subcommand;
 import dev.huey.stardrift.commands.GiveSubcommand;
 import dev.huey.stardrift.commands.GravesSubcommand;
+import dev.huey.stardrift.commands.MigrateSubcommand;
 import dev.huey.stardrift.commands.ReloadSubcommand;
 import dev.huey.stardrift.commands.TpaSubcommand;
 import dev.huey.stardrift.commands.TpacancelSubcommand;
@@ -42,6 +43,7 @@ public class CommandsManager {
     register(new ReloadSubcommand());
     register(new GravesSubcommand());
     register(new GiveSubcommand());
+    register(new MigrateSubcommand());
     register(new TpaSubcommand());
     register(new TpahereSubcommand());
     register(new TpaacceptSubcommand());

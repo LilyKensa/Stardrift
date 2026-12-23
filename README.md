@@ -75,6 +75,7 @@ The main command is `/stardrift`, with the alias `/sd`. Running it without argum
 | --- | --- | --- |
 | `/sd reload` | `stardrift.admin` | Reloads `config.yml` and the language file |
 | `/sd give <id> [amount]` | `stardrift.admin` | Gives plugin items: `rift-paper`, `warp-scroll`, `rewind-scroll`, `spawn-scroll`, `recovery-scroll` and `waystone-<theme>` |
+| `/sd migrate <target>` | `stardrift.admin` | Brings over data from another plugin or data pack after you confirm. Targets: `kawamoods-waystones` (see below) |
 | `/graves` (or `/sd graves`) | `stardrift.admin` | Opens the admin menu to view, teleport to, delay or destroy any grave |
 
 The TPA commands above are available to everyone.
@@ -120,13 +121,13 @@ grave:
 
 Every feature (`tpa`, `waystone`, `grave` and the `scrolls` `warp`, `rewind`, `spawn` and `recovery`) has its own `enabled` option. Switching a feature off stops new use, but doesn't delete what already exists: placed waystones stay in the world and existing graves can still be opened.
 
+### Migrating
+
+`/sd migrate kawamoods-waystones` brings over the waystones of the Kawamood's Waystones data pack. It shows how many it found and waits for you to click **Confirm**. Each waystone keeps its variant, owner, name, visibility, protection and who discovered it, and goes into *Ungrouped*. Its blocks are replaced, the pack's display entities are removed, and the pack's storage is cleared afterwards (unless some could not be migrated). It needs the [NBT-API](https://modrinth.com/plugin/nbtapi) plugin installed.
+
 ### Translations
 
 All messages are in `plugins/Stardrift/lang/<locale>.yml` and use [MiniMessage](https://docs.advntr.dev/minimessage/format.html). Copy the `en-us.yml` to a new name, such as `de-de.yml`, and set `language: de-de` in `config.yml` to add your own language. Missing keys fall back to the bundled English text.
-
-### Migration
-
-
 
 ## Known issues
 

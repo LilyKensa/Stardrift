@@ -10,6 +10,7 @@ import dev.huey.stardrift.managers.GraveDisplayManager;
 import dev.huey.stardrift.managers.GraveManager;
 import dev.huey.stardrift.managers.GraveMenuManager;
 import dev.huey.stardrift.managers.MenuManager;
+import dev.huey.stardrift.managers.MigrationManager;
 import dev.huey.stardrift.managers.PositionManager;
 import dev.huey.stardrift.managers.RecoveryScrollManager;
 import dev.huey.stardrift.managers.RewindScrollManager;
@@ -44,6 +45,7 @@ public final class Stardrift extends JavaPlugin {
   public static RewindScrollManager rewindScrollManager;
   public static SpawnScrollManager spawnScrollManager;
   public static GiveManager giveManager;
+  public static MigrationManager migrationManager;
   public static WaystoneDisplayManager waystoneDisplayManager;
   public static GraveManager graveManager;
   public static GraveDisplayManager graveDisplayManager;
@@ -76,6 +78,7 @@ public final class Stardrift extends JavaPlugin {
     // After the scrolls: its recipe and tooltip depend on which of them are enabled.
     riftPaperManager = new RiftPaperManager();
     giveManager = new GiveManager();
+    migrationManager = new MigrationManager();
     waystoneDisplayManager = new WaystoneDisplayManager();
     waystoneDisplayManager.showAll();
     waystoneDisplayManager.startParticles();
@@ -117,6 +120,7 @@ public final class Stardrift extends JavaPlugin {
       waystoneDisplayManager.hideAll();
     }
     waystoneDisplayManager = null;
+    migrationManager = null;
     giveManager = null;
     riftPaperManager = null;
     spawnScrollManager = null;

@@ -4,7 +4,7 @@
 prefix:
   system: "[<white>☆</white><gold>Star</gold><yellow>drift</yellow>] "
   tpa: "[<yellow>☆TPA</yellow>] "
-  waystone: "[<green>☆傳送碑</green>] "
+  waystone: "[<gold>☆傳送碑</gold>] "
   grave: "[<light_purple>☆墓碑</light_purple>] "
   scroll: "[<aqua>☆卷軸</aqua>] "
 
@@ -89,6 +89,30 @@ waystone:
       rename: "<aqua>重新命名此群組"
       icon: "<aqua>變更群組圖示"
       remove: "<red>刪除此群組"
+
+migrate:
+  target:
+    kawamoods-waystones: "<white>Kawamood's Waystones"
+  unknown: "<red>未知的遷移來源：<white><target></white>。可用：<white><targets></white>"
+  nothing: "<red><white><source></white> 沒有可遷移的資料。"
+  found: "從 <white><source></white> 找到 <white><count></white> 個傳送碑。"
+  warning:
+    kawamoods-waystones: "<yellow>它們的方塊會被換成 Stardrift 傳送碑並放入未分組，資料包的展示實體會被移除，資料包的儲存資料會被清除。"
+    undo: "<red><bold>此操作無法復原。"
+    backup: "<yellow>若之後可能需要舊資料，請先備份你的世界。"
+  confirm: "<confirm>"
+  button:
+    confirm: "<green><bold>[確認遷移]"
+    confirm-hover: "<green>點擊開始遷移"
+  busy: "<red>已有遷移正在進行。"
+  done: "<green>已從</green> <white><source></white> <green>遷移</green> <white><migrated></white> 個傳送碑。"
+  done-already: "<white><count></white> 個已在 Stardrift 中。"
+  done-skipped: "<red><count> 個無法遷移</red>（世界不明或位置超出範圍），因此保留了舊的儲存資料。修正後請再次執行遷移。"
+  error:
+    save: "<red>無法儲存世界，因此資料包的最新資料可能尚未寫入磁碟。請再試一次。"
+    no-nbt-api: "<red>讀取資料包需要 NBTAPI 插件。請安裝後重新啟動伺服器。"
+    no-file: "<red>在 <white><path></white> 下找不到資料包的儲存檔案。"
+    read: "<red>無法讀取資料包的儲存資料：<white><reason></white>"
 
 rift-paper:
   item-name: "<white>裂隙紙"
@@ -232,6 +256,7 @@ help:
     tpacancel: "取消你發送的請求"
     graves: "管理現存墓碑：檢視、傳送、延後或摧毀"
     give: "給予自己 Stardrift 物品"
+    migrate: "從其他插件或資料包遷移傳送碑"
 
 command:
   syntax: "<red>語法錯誤</red>，請嘗試：<green><syntax>"

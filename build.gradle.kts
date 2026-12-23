@@ -7,12 +7,15 @@ repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://repo.xenondevs.xyz/releases")
+    maven("https://repo.codemc.io/repository/maven-public/")
 }
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.121-stable")
     // Downloaded at runtime by StardriftLoader. 2.3.x is the line built for Paper 26.2.
     compileOnly("xyz.xenondevs.invui:invui:2.3.2")
+    // Optional plugin, only needed by /stardrift migrate to read other plugins' data.
+    compileOnly("de.tr7zw:item-nbt-api-plugin:2.16.2")
 }
 
 java {

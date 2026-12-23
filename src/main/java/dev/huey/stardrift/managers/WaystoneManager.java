@@ -295,6 +295,15 @@ public class WaystoneManager {
     UUID group = parseId(container.get(groupKey, PersistentDataType.STRING));
     waystone.group = groups.containsKey(group) ? group : null;
     waystone.protect = container.getOrDefault(protectKey, PersistentDataType.BOOLEAN, false);
+    return register(waystone);
+  }
+
+  /**
+   * Builds the waystone's blocks in place of whatever is there and records it, last in its list. Takes a
+   * waystone with everything set but its order and icon. Used for placing, and for migrating from elsewhere.
+   */
+  public Waystone register(Waystone waystone) {
+    Block base = Bukkit.getWorld(waystone.world).getBlockAt(waystone.x, waystone.y, waystone.z);
     waystone.order = nextWaystoneOrder();
     // Captured now: later changes to the block below must not change the icon.
     ItemStack below = Items.ofBlock(base.getRelative(BlockFace.DOWN));
